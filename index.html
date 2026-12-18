@@ -334,16 +334,17 @@
 
 			/* ===== 步驟 5：精選輪播 ===== */
 			.pp-carousel {
-				border: 4px solid var(--pp-ink);
-				box-shadow: 8px 8px 0 var(--pp-purple);
+				border-top: 4px solid var(--pp-ink);
+				border-bottom: 4px solid var(--pp-ink);
 			}
 			.pp-slide {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				gap: 1rem;
-				min-height: 22rem;
-				padding: 2rem 4rem 3.5rem;
+				min-height: 24rem;
+				padding: 2rem 5rem 3.5rem;
+				justify-content: center;
 				text-align: center;
 			}
 			.pp-slide-img {
@@ -357,12 +358,15 @@
 			@media (min-width: 768px) {
 				.pp-slide {
 					flex-direction: row;
-					gap: 3rem;
-					min-height: 19rem;
+					gap: 4rem;
+					min-height: 22rem;
 					text-align: left;
 				}
 				.pp-slide-img {
-					width: 12rem;
+					width: 15rem;
+				}
+				.pp-slide-text {
+					max-width: 30rem;
 				}
 			}
 			/* 箭頭改成深色方塊，黃色底也看得清楚 */
@@ -447,9 +451,11 @@
 		<div class="pp-checker"></div>
 
 		<!-- 步驟 5：精選輪播（Carousel） -->
-		<section class="py-5" id="featured">
+		<section class="pt-5" id="featured">
 			<div class="container pp-dex-container">
 				<h2 class="pixel-font pp-section-title mb-4">本週明星</h2>
+			</div>
+			<!-- 輪播放在 container 外面，才能左右滿版 -->
 				<div id="featuredCarousel" class="carousel slide pp-carousel" data-bs-ride="carousel" data-bs-interval="4000">
 					<div class="carousel-indicators">
 						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 張"></button>
@@ -512,8 +518,8 @@
 						<span class="visually-hidden">下一張</span>
 					</button>
 				</div>
-			</div>
 		</section>
+		<div class="pp-checker"></div>
 
 		<!-- 步驟 3：圖鑑區（Grid + Card）。data-type 留給步驟 4 的分類篩選使用 -->
 		<section class="py-5" id="dex">
