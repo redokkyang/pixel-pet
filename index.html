@@ -1,11 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  
-</body>
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>PIXEL PET 像素寵物圖鑑</title>
+
+		<!-- Bootstrap 5.1.1 CSS -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU"
+			crossorigin="anonymous"
+		/>
+
+		<!-- 字體：像素英文標題 + 中文內文 -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<style>
+			/* ===== 步驟 0：全站設計變數（之後換色只改這裡） ===== */
+			:root {
+				--pp-bg: #14122b; /* 深夜藍紫底 */
+				--pp-panel: #1f1b45; /* 面板色 */
+				--pp-text: #e8e6ff; /* 主要文字 */
+				--pp-pink: #ff4fa3; /* 霓虹粉 */
+				--pp-cyan: #35f2e6; /* 霓虹青 */
+				--pp-yellow: #ffd93d; /* 像素黃 */
+				--pp-font-pixel: "Press Start 2P", monospace;
+			}
+
+			body {
+				background: var(--pp-bg);
+				color: var(--pp-text);
+				font-family: "Noto Sans TC", sans-serif;
+			}
+
+			/* 像素字體標題 */
+			.pixel-font {
+				font-family: var(--pp-font-pixel);
+				line-height: 1.6;
+			}
+
+			/* 像素風邊框盒（之後卡片、Modal 都可以套用） */
+			.pixel-box {
+				background: var(--pp-panel);
+				border: 4px solid var(--pp-cyan);
+				box-shadow: 6px 6px 0 var(--pp-pink);
+				border-radius: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- 暫時的測試區塊：確認字體、顏色、像素邊框都有生效，之後會被 Navbar / Hero 取代 -->
+		<main class="container py-5">
+			<h1 class="pixel-font text-center mb-4" style="color: var(--pp-yellow)">PIXEL PET</h1>
+			<p class="text-center">像素寵物圖鑑 — 步驟 0：骨架完成</p>
+			<div class="pixel-box p-4 mx-auto" style="max-width: 420px">
+				<p class="mb-0">這是 <code>.pixel-box</code> 測試盒。</p>
+			</div>
+		</main>
+
+		<!-- Bootstrap 5.1.1 JS -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ"
+			crossorigin="anonymous"
+		></script>
+	</body>
 </html>
