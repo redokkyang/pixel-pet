@@ -659,19 +659,21 @@ section {
 .pp-farm-pet {
 	position: absolute;
 	z-index: 3;
-	padding: 0; /* 它是 <button>，要清掉預設的框與背景 */
+	/* 它是 <button>，要清掉預設的框與背景；上方多留 2u 當作「跳起來」的範圍，
+	   讓可點區域固定不變（不然跳起/落下會讓滑鼠忽進忽出，造成閃爍） */
+	padding: calc(var(--u) * 2) 0 0;
 	border: 0;
 	background: none;
 	cursor: pointer;
 	left: calc(var(--u) * var(--x));
-	top: calc(var(--u) * var(--y, 53));
+	top: calc(var(--u) * (var(--y, 53) - 2));
 	width: calc(var(--u) * 12);
 	image-rendering: pixelated;
 	translate: 0 var(--py, 0px);
 	/* --x / --y 由 js/main.js 的 initFarmPets() 每個畫面更新 */
 }
-.pp-farm-pet.is-moving {
-	animation: farm-hop 0.9s steps(2) infinite; /* 走動時才會跳 */
+.pp-farm-pet.is-moving img {
+	animation: farm-hop 0.9s steps(2) infinite; /* 走動時才會跳（只動圖片，不動按鈕範圍） */
 	animation-delay: var(--d, 0s);
 }
 .pp-farm-pet img {
@@ -708,11 +710,11 @@ section {
 	transform: translateX(-50%) rotate(45deg);
 }
 .pp-farm-pet.is-named {
-	z-index: 50 !important; /* 被選中的站到最前面，名字才不會被別隻擋住 */
+	z-index: 100 !important; /* 被選中的站到最前面（比走動中的 z-index 3~63 都高），名字才不會被擋住 */
 }
 .pp-farm-pet.is-named .pp-farm-name { display: block; }
 @keyframes farm-hop {
-	50% { margin-top: calc(var(--u) * -1.5); }
+	50% { transform: translateY(calc(var(--u) * -1.5)); }
 }
 .pp-cloud { animation: farm-drift 40s linear infinite alternate; }
 @keyframes farm-drift {
@@ -749,7 +751,7 @@ section {
 	}
 	.pp-hero-pets img,
 	.pp-float img,
-	.pp-farm-pet,
+	.pp-farm-pet img,
 	.pp-cloud,
 	.pp-sun,
 	.pp-blades {
