@@ -22,98 +22,50 @@
 		/>
 
 		<style>
-			/* ===== 步驟 0：全站設計變數（之後換色只改這裡） ===== */
+			/* ===== 全站設計變數（配色參考：藍紫粉黃 + 棋盤格）===== */
 			:root {
-				--pp-bg: #14122b; /* 深夜藍紫底 */
-				--pp-panel: #1f1b45; /* 面板色 */
-				--pp-text: #e8e6ff; /* 主要文字 */
-				--pp-pink: #ff4fa3; /* 霓虹粉 */
-				--pp-cyan: #35f2e6; /* 霓虹青 */
-				--pp-yellow: #ffd93d; /* 像素黃 */
+				--pp-blue: #00a6e8;
+				--pp-purple: #9303f2;
+				--pp-pink: #ff3c80;
+				--pp-yellow: #fff200;
+				--pp-ink: #1a1033; /* 深色文字與邊框 */
+				--pp-bg: #ffffff;
 				--pp-font-pixel: "Press Start 2P", monospace;
 			}
 
 			body {
 				background: var(--pp-bg);
-				color: var(--pp-text);
+				color: var(--pp-ink);
 				font-family: "Noto Sans TC", sans-serif;
 			}
 
-			/* 像素字體標題 */
 			.pixel-font {
 				font-family: var(--pp-font-pixel);
 				line-height: 1.6;
 			}
 
-			/* 像素風邊框盒（之後卡片、Modal 都可以套用） */
+			/* 棋盤格裝飾：呼應配色參考的格紋 */
+			.pp-checker {
+				height: 32px;
+				background: repeating-conic-gradient(var(--pp-pink) 0 25%, var(--pp-yellow) 0 50%) 0 0 / 32px 32px;
+			}
+
+			/* 像素風邊框盒（之後 Modal 也可套用） */
 			.pixel-box {
-				background: var(--pp-panel);
-				border: 4px solid var(--pp-cyan);
-				box-shadow: 6px 6px 0 var(--pp-pink);
+				background: var(--pp-bg);
+				border: 4px solid var(--pp-ink);
+				box-shadow: 6px 6px 0 var(--pp-purple);
 				border-radius: 0;
 			}
 
-			/* ===== 步驟 1：Navbar ===== */
-			.pp-navbar {
-				background: var(--pp-panel);
-				border-bottom: 4px solid var(--pp-cyan);
-			}
-			.pp-navbar .navbar-brand {
-				font-family: var(--pp-font-pixel);
-				font-size: 1rem;
-				color: var(--pp-yellow);
-			}
-			.pp-navbar .nav-link {
-				color: var(--pp-text);
-				font-weight: 700;
-			}
-			.pp-navbar .nav-link:hover,
-			.pp-navbar .nav-link.active {
-				color: var(--pp-pink);
-			}
-			.pp-navbar .navbar-toggler {
-				border: 3px solid var(--pp-cyan);
-				border-radius: 0;
-			}
-			.pp-navbar .navbar-toggler:focus {
-				box-shadow: 0 0 0 0.2rem rgba(53, 242, 230, 0.4);
-			}
-
-			/* ===== 步驟 2：Hero ===== */
-			.pp-hero {
-				padding: 5rem 0;
-				text-align: center;
-				background:
-					repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 4px),
-					var(--pp-bg);
-			}
-			.pp-hero h1 {
-				font-size: clamp(1.8rem, 6vw, 3.5rem);
-				color: var(--pp-yellow);
-				text-shadow: 4px 4px 0 var(--pp-pink);
-			}
-			.pp-hero .lead {
-				max-width: 36rem;
-				margin: 1.5rem auto 2rem;
-			}
-			.pp-blink {
-				font-family: var(--pp-font-pixel);
-				font-size: 0.75rem;
-				color: var(--pp-cyan);
-				animation: pp-blink 1s steps(2, start) infinite;
-			}
-			@keyframes pp-blink {
-				to {
-					visibility: hidden;
-				}
-			}
+			/* ===== 像素按鈕 ===== */
 			.btn-pixel {
 				font-family: var(--pp-font-pixel);
-				font-size: 0.75rem;
+				font-size: 0.7rem;
 				border-radius: 0;
-				border: 4px solid var(--pp-text);
-				box-shadow: 4px 4px 0 #000;
-				padding: 0.9rem 1.4rem;
+				border: 4px solid var(--pp-ink);
+				box-shadow: 4px 4px 0 var(--pp-ink);
+				padding: 0.8rem 1.2rem;
 			}
 			.btn-pixel:active {
 				transform: translate(4px, 4px);
@@ -123,9 +75,90 @@
 				background: var(--pp-pink);
 				color: #fff;
 			}
-			.btn-pixel-cyan {
-				background: var(--pp-cyan);
-				color: var(--pp-bg);
+			.btn-pixel-blue {
+				background: var(--pp-blue);
+				color: #fff;
+			}
+			.btn-pixel-pink:hover,
+			.btn-pixel-blue:hover {
+				color: var(--pp-yellow);
+			}
+
+			/* ===== 步驟 1：Navbar ===== */
+			.pp-navbar {
+				background: var(--pp-purple);
+				border-bottom: 4px solid var(--pp-yellow);
+			}
+			.pp-navbar .navbar-brand {
+				font-family: var(--pp-font-pixel);
+				font-size: 1rem;
+				color: var(--pp-yellow);
+			}
+			.pp-navbar .nav-link {
+				color: #fff;
+				font-weight: 700;
+			}
+			.pp-navbar .nav-link:hover,
+			.pp-navbar .nav-link.active {
+				color: var(--pp-yellow);
+			}
+			.pp-navbar .navbar-toggler {
+				border: 3px solid var(--pp-yellow);
+				border-radius: 0;
+			}
+			.pp-navbar .navbar-toggler:focus {
+				box-shadow: 0 0 0 0.2rem rgba(255, 242, 0, 0.4);
+			}
+
+			/* ===== 步驟 2：Hero ===== */
+			.pp-hero {
+				padding: 5rem 0 4rem;
+				text-align: center;
+			}
+			.pp-hero h1 {
+				font-size: clamp(1.8rem, 6vw, 3.5rem);
+				color: var(--pp-purple);
+				text-shadow: 4px 4px 0 var(--pp-pink);
+			}
+			.pp-hero .lead {
+				max-width: 36rem;
+				margin: 1.5rem auto 2rem;
+			}
+			.pp-blink {
+				font-family: var(--pp-font-pixel);
+				font-size: 0.75rem;
+				color: var(--pp-blue);
+				animation: pp-blink 1s steps(2, start) infinite;
+			}
+			@keyframes pp-blink {
+				to {
+					visibility: hidden;
+				}
+			}
+
+			/* ===== 步驟 3：圖鑑區與寵物卡片 ===== */
+			.pp-section-title {
+				font-size: clamp(1.1rem, 3vw, 1.6rem);
+				color: var(--pp-ink);
+				display: inline-block;
+				border-bottom: 8px solid var(--pp-yellow);
+			}
+			.pp-card {
+				border: 4px solid var(--pp-ink);
+				border-radius: 0;
+				box-shadow: 6px 6px 0 var(--pp-pink);
+				transition: transform 0.15s steps(2);
+			}
+			.pp-card:hover {
+				transform: translate(-3px, -3px);
+				box-shadow: 9px 9px 0 var(--pp-pink);
+			}
+			.pp-pet-img {
+				padding: 1rem;
+				border-radius: 0;
+				border-bottom: 4px solid var(--pp-ink);
+				image-rendering: pixelated;
+				background: repeating-conic-gradient(#d6f1fc 0 25%, #fff 0 50%) 0 0 / 24px 24px;
 			}
 		</style>
 	</head>
@@ -154,7 +187,7 @@
 							<a class="nav-link" href="#dex">寵物圖鑑</a>
 						</li>
 						<li class="nav-item">
-							<a class="nav-link" href="#faq">養成小百科</a>  
+							<a class="nav-link" href="#faq">養成小百科</a>
 						</li>
 						<li class="nav-item">
 							<a class="nav-link" href="#adopt">領養預約</a>
@@ -172,10 +205,86 @@
 				<p class="lead">收集每一隻像素寵物，查看屬性與能力值，帶一隻回家吧！</p>
 				<div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
 					<a href="#dex" class="btn btn-pixel btn-pixel-pink">瀏覽圖鑑</a>
-					<a href="#adopt" class="btn btn-pixel btn-pixel-cyan">預約領養</a>
+					<a href="#adopt" class="btn btn-pixel btn-pixel-blue">預約領養</a>
 				</div>
 			</div>
 		</header>
+		<div class="pp-checker"></div>
+
+		<!-- 步驟 3：圖鑑區（Grid + Card）。data-type 留給步驟 4 的分類篩選使用 -->
+		<section class="py-5" id="dex">
+			<div class="container">
+				<h2 class="pixel-font pp-section-title mb-5">寵物圖鑑</h2>
+				<div class="row g-4">
+					<div class="col-12 col-sm-6 col-lg-4" data-type="normal">
+						<div class="card pp-card h-100">
+							<img src="images/pets/cat.svg" class="card-img-top pp-pet-img" alt="豆豆貓的像素圖" />
+							<div class="card-body">
+								<p class="pixel-font small mb-1 text-secondary">MEOWBIT</p>
+								<h5 class="card-title">豆豆貓</h5>
+								<p class="card-text">屬性：一般｜愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4" data-type="fire">
+						<div class="card pp-card h-100">
+							<img src="images/pets/shiba.svg" class="card-img-top pp-pet-img" alt="柴柴的像素圖" />
+							<div class="card-body">
+								<p class="pixel-font small mb-1 text-secondary">SHIBYTE</p>
+								<h5 class="card-title">柴柴</h5>
+								<p class="card-text">屬性：火｜尾巴會冒出小火花，開心時整隻暖呼呼。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4" data-type="grass">
+						<div class="card pp-card h-100">
+							<img src="images/pets/frog.svg" class="card-img-top pp-pet-img" alt="呱呱蛙的像素圖" />
+							<div class="card-body">
+								<p class="pixel-font small mb-1 text-secondary">FROGGLE</p>
+								<h5 class="card-title">呱呱蛙</h5>
+								<p class="card-text">屬性：草｜雨天最有精神，背上偶爾會長出小葉子。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4" data-type="water">
+						<div class="card pp-card h-100">
+							<img src="images/pets/penguin.svg" class="card-img-top pp-pet-img" alt="企企的像素圖" />
+							<div class="card-body">
+								<p class="pixel-font small mb-1 text-secondary">PENGUBIT</p>
+								<h5 class="card-title">企企</h5>
+								<p class="card-text">屬性：水｜走路搖搖晃晃，卻是游泳高手。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4" data-type="normal">
+						<div class="card pp-card h-100">
+							<img src="images/pets/bunny.svg" class="card-img-top pp-pet-img" alt="棉花兔的像素圖" />
+							<div class="card-body">
+								<p class="pixel-font small mb-1 text-secondary">BUNNYBIT</p>
+								<h5 class="card-title">棉花兔</h5>
+								<p class="card-text">屬性：一般｜耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4" data-type="electric">
+						<div class="card pp-card h-100">
+							<img src="images/pets/chick.svg" class="card-img-top pp-pet-img" alt="電電雞的像素圖" />
+							<div class="card-body">
+								<p class="pixel-font small mb-1 text-secondary">VOLTCHICK</p>
+								<h5 class="card-title">電電雞</h5>
+								<p class="card-text">屬性：電｜羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 
 		<!-- Bootstrap 5.1.1 JS -->
 		<script
