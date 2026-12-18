@@ -338,35 +338,92 @@
 				border-bottom: 4px solid var(--pp-ink);
 			}
 			.pp-slide {
-				display: flex;
-				flex-direction: column;
+				position: relative;
+				display: grid;
+				gap: 1.5rem;
+				justify-items: center;
 				align-items: center;
-				gap: 1rem;
 				min-height: 24rem;
-				padding: 2rem 5rem 3.5rem;
-				justify-content: center;
+				padding: 2.5rem 4rem 4rem;
 				text-align: center;
+				/* 像素格底：半透明白格疊在各張的底色上 */
+				background-image: repeating-conic-gradient(rgba(255, 255, 255, 0.3) 0 25%, transparent 0 50%);
+				background-size: 48px 48px;
+			}
+			/* 角落像素色塊（呼應配色參考圖） */
+			.pp-slide::before,
+			.pp-slide::after {
+				content: "";
+				position: absolute;
+				pointer-events: none;
+			}
+			.pp-slide::before {
+				left: 0;
+				top: 0;
+				width: 48px;
+				height: 48px;
+				background: var(--pp-ink);
+			}
+			.pp-slide::after {
+				right: 0;
+				bottom: 0;
+				width: 96px;
+				height: 48px;
+				background: repeating-conic-gradient(var(--pp-ink) 0 25%, #fff 0 50%) 0 0 / 24px 24px;
 			}
 			.pp-slide-img {
-				width: 9rem;
+				width: 11rem;
 				image-rendering: pixelated;
-				flex-shrink: 0;
 			}
 			.pp-slide-text .pp-en {
 				color: var(--pp-ink);
 			}
-			@media (min-width: 768px) {
+
+			/* 能力值：像素格進度條 */
+			.pp-slide-stats {
+				width: 100%;
+				max-width: 18rem;
+				text-align: left;
+			}
+			.pp-slide-stats li {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+				margin-bottom: 0.75rem;
+			}
+			.pp-slide-stats span {
+				width: 3.5rem;
+				flex-shrink: 0;
+			}
+			.pp-bar {
+				flex: 1;
+				height: 1.1rem;
+				background: #fff;
+				border: 3px solid var(--pp-ink);
+			}
+			.pp-bar i {
+				display: block;
+				height: 100%;
+				background: repeating-linear-gradient(90deg, var(--pp-ink) 0 8px, transparent 8px 10px);
+			}
+
+			/* 桌機：資訊平均分成三欄（圖｜介紹｜能力值） */
+			@media (min-width: 992px) {
 				.pp-slide {
-					flex-direction: row;
-					gap: 4rem;
+					grid-template-columns: repeat(3, 1fr);
+					gap: 2rem;
 					min-height: 22rem;
+					padding-inline: max(5rem, calc((100% - 1000px) / 2));
 					text-align: left;
 				}
 				.pp-slide-img {
-					width: 15rem;
+					width: 14rem;
 				}
 				.pp-slide-text {
-					max-width: 30rem;
+					justify-self: start;
+				}
+				.pp-slide-stats {
+					justify-self: end;
 				}
 			}
 			/* 箭頭改成深色方塊，黃色底也看得清楚 */
@@ -465,47 +522,79 @@
 					</div>
 					<div class="carousel-inner">
 						<div class="carousel-item active">
-							<div class="pp-slide" style="background: #ff8a1f">
-								<img src="images/pets/shiba.svg" alt="柴柴的像素圖" class="pp-slide-img" />
+							<div class="pp-slide" style="background-color: #ff8a1f">
+								<div class="pp-slide-pic">
+									<img src="images/pets/shiba.svg" alt="柴柴的像素圖" class="pp-slide-img" />
+								</div>
 								<div class="pp-slide-text">
 									<p class="pixel-font pp-en mb-1">NO.02 ｜ SHIBYTE</p>
 									<h3 class="mb-2">柴柴<span class="pp-tag ms-2" style="--c: #fff">火屬性</span></h3>
 									<p class="mb-3">尾巴會冒出小火花，冬天抱著牠超暖。</p>
 									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
 								</div>
+								<ul class="pp-slide-stats list-unstyled mb-0">
+									<li><span>HP</span><div class="pp-bar"><i style="width: 70%"></i></div></li>
+									<li><span>攻擊</span><div class="pp-bar"><i style="width: 85%"></i></div></li>
+									<li><span>防禦</span><div class="pp-bar"><i style="width: 55%"></i></div></li>
+									<li><span>可愛度</span><div class="pp-bar"><i style="width: 90%"></i></div></li>
+								</ul>
 							</div>
 						</div>
 						<div class="carousel-item">
-							<div class="pp-slide" style="background: #3ddc84">
-								<img src="images/pets/frog.svg" alt="呱呱蛙的像素圖" class="pp-slide-img" />
+							<div class="pp-slide" style="background-color: #3ddc84">
+								<div class="pp-slide-pic">
+									<img src="images/pets/frog.svg" alt="呱呱蛙的像素圖" class="pp-slide-img" />
+								</div>
 								<div class="pp-slide-text">
 									<p class="pixel-font pp-en mb-1">NO.03 ｜ FROGGLE</p>
 									<h3 class="mb-2">呱呱蛙<span class="pp-tag ms-2" style="--c: #fff">草屬性</span></h3>
 									<p class="mb-3">下雨天最有精神，跳得又高又遠。</p>
 									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
 								</div>
+								<ul class="pp-slide-stats list-unstyled mb-0">
+									<li><span>HP</span><div class="pp-bar"><i style="width: 65%"></i></div></li>
+									<li><span>攻擊</span><div class="pp-bar"><i style="width: 60%"></i></div></li>
+									<li><span>防禦</span><div class="pp-bar"><i style="width: 70%"></i></div></li>
+									<li><span>可愛度</span><div class="pp-bar"><i style="width: 75%"></i></div></li>
+								</ul>
 							</div>
 						</div>
 						<div class="carousel-item">
-							<div class="pp-slide" style="background: #00a6e8">
-								<img src="images/pets/penguin.svg" alt="企企的像素圖" class="pp-slide-img" />
+							<div class="pp-slide" style="background-color: #00a6e8">
+								<div class="pp-slide-pic">
+									<img src="images/pets/penguin.svg" alt="企企的像素圖" class="pp-slide-img" />
+								</div>
 								<div class="pp-slide-text">
 									<p class="pixel-font pp-en mb-1">NO.04 ｜ PENGUBIT</p>
 									<h3 class="mb-2">企企<span class="pp-tag ms-2" style="--c: #fff">水屬性</span></h3>
 									<p class="mb-3">走路搖搖晃晃，游泳卻是一流高手。</p>
 									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
 								</div>
+								<ul class="pp-slide-stats list-unstyled mb-0">
+									<li><span>HP</span><div class="pp-bar"><i style="width: 80%"></i></div></li>
+									<li><span>攻擊</span><div class="pp-bar"><i style="width: 55%"></i></div></li>
+									<li><span>防禦</span><div class="pp-bar"><i style="width: 85%"></i></div></li>
+									<li><span>可愛度</span><div class="pp-bar"><i style="width: 85%"></i></div></li>
+								</ul>
 							</div>
 						</div>
 						<div class="carousel-item">
-							<div class="pp-slide" style="background: #fff200">
-								<img src="images/pets/chick.svg" alt="電電雞的像素圖" class="pp-slide-img" />
+							<div class="pp-slide" style="background-color: #fff200">
+								<div class="pp-slide-pic">
+									<img src="images/pets/chick.svg" alt="電電雞的像素圖" class="pp-slide-img" />
+								</div>
 								<div class="pp-slide-text">
 									<p class="pixel-font pp-en mb-1">NO.06 ｜ VOLTCHICK</p>
 									<h3 class="mb-2">電電雞<span class="pp-tag ms-2" style="--c: #fff">電屬性</span></h3>
 									<p class="mb-3">羽毛會放電，摸之前先深呼吸。</p>
 									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
 								</div>
+								<ul class="pp-slide-stats list-unstyled mb-0">
+									<li><span>HP</span><div class="pp-bar"><i style="width: 50%"></i></div></li>
+									<li><span>攻擊</span><div class="pp-bar"><i style="width: 70%"></i></div></li>
+									<li><span>防禦</span><div class="pp-bar"><i style="width: 45%"></i></div></li>
+									<li><span>可愛度</span><div class="pp-bar"><i style="width: 95%"></i></div></li>
+								</ul>
 							</div>
 						</div>
 					</div>
