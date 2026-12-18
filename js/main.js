@@ -115,7 +115,7 @@ function renderAdoptOptions() {
 		PETS.map((p) => `<option value="${p.id}">${p.name}（${typeLabel(p.type)}）</option>`).join("");
 }
 
-// 動物莊園：把 PETS 排在草地上（會原地跳，並跟著滑鼠左右移動）
+// 動物莊園：把 PETS 排在草地上當起點（之後由 initFarmPets 讓牠們亂跳）
 const FARM_X = [50, 63, 76, 89, 102, 115]; // 水平位置（單位 u = 場景寬 / 160）
 function renderFarm() {
 	$("#farmPets").innerHTML = PETS.map(
@@ -234,58 +234,97 @@ function initParallax() {
 	updateParallax();
 }
 
-// --- 莊園動物跟著滑鼠：整群一起左右移動，越後面的越慢追上，看起來像排隊跟著走 ---
-function initFarmFollow() {
-	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+// --- 莊園動物：每隻在草地上隨機亂跳；滑鼠指到（或點一下）就停下來，頭上顯示名字 ---
+function initFarmPets() {
 	const farm = $("#farm");
-	const pets = [...$$(".pp-farm-pet")];
-	const cur = pets.map(() => 0); // 每隻目前的位移（單位 u）
-	let target = 0; // 整群的目標位移
-	let running = false;
+	const X_MIN = 4, X_MAX = 144; // 草地可走的範圍（單位 u = 場景寬 / 160）
+	const Y_MIN = 50, Y_MAX = 60;
+	const rand = (a, b) => a + Math.random() * (b - a);
+	const pets = [...$$(".pp-farm-pet")].map((el) => ({
+		el,
+		x: Number(el.style.getPropertyValue("--x")),
+		y: 53,
+		tx: null, // 目前要去的地方，null = 還沒決定
+		ty: 0,
+		wait: rand(0, 1.5), // 每次走完先發呆一下
+		speed: rand(9, 15), // 每隻速度不同
+		hover: false,
+		pinned: false,
+	}));
 
-	function step() {
-		let moving = false;
-		pets.forEach((el, i) => {
-			cur[i] += (target - cur[i]) * Math.max(0.05, 0.16 - i * 0.02); // 每隻追的速度不同
-			if (Math.abs(target - cur[i]) > 0.02) moving = true;
-			el.style.setProperty("--fx", cur[i].toFixed(2));
+	// 停下來 = 被滑鼠指到，或被點選固定住
+	const isStopped = (p) => p.hover || p.pinned;
+	function refresh() {
+		pets.forEach((p) => p.el.classList.toggle("is-named", isStopped(p)));
+	}
+
+	pets.forEach((p) => {
+		p.el.addEventListener("pointerenter", (e) => {
+			if (e.pointerType !== "mouse") return; // 手機沒有「指到」，改用點一下
+			p.hover = true;
+			refresh();
 		});
-		running = moving;
-		if (moving) requestAnimationFrame(step);
-	}
-	function go() {
-		if (!running) {
-			running = true;
-			requestAnimationFrame(step);
-		}
+		p.el.addEventListener("pointerleave", () => {
+			p.hover = false;
+			refresh();
+		});
+		p.el.addEventListener("click", (e) => {
+			e.stopPropagation();
+			const willPin = !p.pinned;
+			pets.forEach((q) => (q.pinned = false)); // 同時只固定一隻
+			p.pinned = willPin;
+			refresh();
+		});
+	});
+	document.addEventListener("click", () => {
+		pets.forEach((p) => (p.pinned = false));
+		refresh();
+	});
+
+	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // 不亂跳，只保留點選
+
+	function frame(t) {
+		const dt = Math.min(0.05, (t - last) / 1000);
+		last = t;
+		pets.forEach((p) => {
+			let moving = false;
+			if (!isStopped(p)) {
+				if (p.wait > 0) {
+					p.wait -= dt;
+				} else {
+					if (p.tx === null) {
+						p.tx = rand(X_MIN, X_MAX);
+						p.ty = rand(Y_MIN, Y_MAX);
+					}
+					const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy);
+					if (d < 0.5) {
+						p.tx = null;
+						p.wait = rand(0.4, 2.2);
+					} else {
+						const step = Math.min(d, p.speed * dt);
+						p.x += (dx / d) * step;
+						p.y += (dy / d) * step;
+						moving = true;
+						p.el.style.setProperty("--x", p.x.toFixed(2));
+						p.el.style.setProperty("--y", p.y.toFixed(2));
+						p.el.style.zIndex = 3 + Math.round(p.y); // 越靠下越在前面
+					}
+				}
+			}
+			p.el.classList.toggle("is-moving", moving); // 只有在移動時才會「跳」
+		});
+		raf = requestAnimationFrame(frame);
 	}
 
-	farm.addEventListener("pointermove", (e) => {
-		const box = farm.getBoundingClientRect();
-		const f = (e.clientX - box.left) / box.width; // 滑鼠在場景裡的位置 0~1
-		target = -50 + f * 83; // 限制範圍，整群不會跑出畫面（寵物最左 50u、最右 127u）
-		go();
-	});
-	farm.addEventListener("pointerleave", () => {
-		target = 0; // 滑鼠離開，回到原位
-		go();
-	});
-}
-
-// --- 點莊園裡的動物：頭上跳出名字，2 秒後自動消失，再點一次也會收起來 ---
-function initFarmNames() {
-	let timer;
-	$("#farmPets").addEventListener("click", (e) => {
-		const pet = e.target.closest(".pp-farm-pet");
-		if (!pet) return;
-		const willShow = !pet.classList.contains("is-named");
-		$$(".pp-farm-pet.is-named").forEach((el) => el.classList.remove("is-named")); // 同時只顯示一個
-		clearTimeout(timer);
-		if (willShow) {
-			pet.classList.add("is-named");
-			timer = setTimeout(() => pet.classList.remove("is-named"), 2000);
+	// 莊園離開畫面時暫停，省電
+	let last = 0, raf = 0;
+	new IntersectionObserver(([entry]) => {
+		cancelAnimationFrame(raf);
+		if (entry.isIntersecting) {
+			last = performance.now();
+			raf = requestAnimationFrame(frame);
 		}
-	});
+	}).observe(farm);
 }
 
 /* ===== 5. 初始化 ===== */
@@ -296,5 +335,4 @@ renderCarousel();
 renderAdoptOptions();
 renderFarm();
 initParallax();
-initFarmFollow();
-initFarmNames();
+initFarmPets();

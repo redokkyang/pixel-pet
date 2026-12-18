@@ -664,13 +664,14 @@ section {
 	background: none;
 	cursor: pointer;
 	left: calc(var(--u) * var(--x));
-	top: calc(var(--u) * 53);
+	top: calc(var(--u) * var(--y, 53));
 	width: calc(var(--u) * 12);
 	image-rendering: pixelated;
 	translate: 0 var(--py, 0px);
-	/* --fx 由 js/main.js 的 initFarmFollow() 依滑鼠位置更新 */
-	transform: translateX(calc(var(--u) * var(--fx, 0)));
-	animation: farm-hop 0.9s steps(2) infinite;
+	/* --x / --y 由 js/main.js 的 initFarmPets() 每個畫面更新 */
+}
+.pp-farm-pet.is-moving {
+	animation: farm-hop 0.9s steps(2) infinite; /* 走動時才會跳 */
 	animation-delay: var(--d, 0s);
 }
 .pp-farm-pet img {
@@ -705,6 +706,9 @@ section {
 	border-right: 3px solid var(--pp-ink);
 	border-bottom: 3px solid var(--pp-ink);
 	transform: translateX(-50%) rotate(45deg);
+}
+.pp-farm-pet.is-named {
+	z-index: 50 !important; /* 被選中的站到最前面，名字才不會被別隻擋住 */
 }
 .pp-farm-pet.is-named .pp-farm-name { display: block; }
 @keyframes farm-hop {
