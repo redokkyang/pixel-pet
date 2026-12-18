@@ -331,6 +331,61 @@
 				transform: translate(7px, 7px);
 				box-shadow: none;
 			}
+
+			/* ===== 步驟 5：精選輪播 ===== */
+			.pp-carousel {
+				border: 4px solid var(--pp-ink);
+				box-shadow: 8px 8px 0 var(--pp-purple);
+			}
+			.pp-slide {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 1rem;
+				min-height: 22rem;
+				padding: 2rem 4rem 3.5rem;
+				text-align: center;
+			}
+			.pp-slide-img {
+				width: 9rem;
+				image-rendering: pixelated;
+				flex-shrink: 0;
+			}
+			.pp-slide-text .pp-en {
+				color: var(--pp-ink);
+			}
+			@media (min-width: 768px) {
+				.pp-slide {
+					flex-direction: row;
+					gap: 3rem;
+					min-height: 19rem;
+					text-align: left;
+				}
+				.pp-slide-img {
+					width: 12rem;
+				}
+			}
+			/* 箭頭改成深色方塊，黃色底也看得清楚 */
+			.pp-carousel .carousel-control-prev-icon,
+			.pp-carousel .carousel-control-next-icon {
+				width: 2.5rem;
+				height: 2.5rem;
+				background-color: var(--pp-ink);
+				background-size: 50%;
+				border: 3px solid #fff;
+			}
+			.pp-carousel .carousel-control-prev,
+			.pp-carousel .carousel-control-next {
+				width: 4rem;
+				opacity: 1;
+			}
+			/* 指示點改成深色小方塊 */
+			.pp-carousel .carousel-indicators [data-bs-target] {
+				width: 1.5rem;
+				height: 0.6rem;
+				background-color: var(--pp-ink);
+				border: 0;
+			}
 		</style>
 	</head>
 	<body>
@@ -390,6 +445,75 @@
 			</div>
 		</header>
 		<div class="pp-checker"></div>
+
+		<!-- 步驟 5：精選輪播（Carousel） -->
+		<section class="py-5" id="featured">
+			<div class="container pp-dex-container">
+				<h2 class="pixel-font pp-section-title mb-4">本週明星</h2>
+				<div id="featuredCarousel" class="carousel slide pp-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+					<div class="carousel-indicators">
+						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 張"></button>
+						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1" aria-label="第 2 張"></button>
+						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="2" aria-label="第 3 張"></button>
+						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="3" aria-label="第 4 張"></button>
+					</div>
+					<div class="carousel-inner">
+						<div class="carousel-item active">
+							<div class="pp-slide" style="background: #ff8a1f">
+								<img src="images/pets/shiba.svg" alt="柴柴的像素圖" class="pp-slide-img" />
+								<div class="pp-slide-text">
+									<p class="pixel-font pp-en mb-1">NO.02 ｜ SHIBYTE</p>
+									<h3 class="mb-2">柴柴<span class="pp-tag ms-2" style="--c: #fff">火屬性</span></h3>
+									<p class="mb-3">尾巴會冒出小火花，冬天抱著牠超暖。</p>
+									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
+								</div>
+							</div>
+						</div>
+						<div class="carousel-item">
+							<div class="pp-slide" style="background: #3ddc84">
+								<img src="images/pets/frog.svg" alt="呱呱蛙的像素圖" class="pp-slide-img" />
+								<div class="pp-slide-text">
+									<p class="pixel-font pp-en mb-1">NO.03 ｜ FROGGLE</p>
+									<h3 class="mb-2">呱呱蛙<span class="pp-tag ms-2" style="--c: #fff">草屬性</span></h3>
+									<p class="mb-3">下雨天最有精神，跳得又高又遠。</p>
+									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
+								</div>
+							</div>
+						</div>
+						<div class="carousel-item">
+							<div class="pp-slide" style="background: #00a6e8">
+								<img src="images/pets/penguin.svg" alt="企企的像素圖" class="pp-slide-img" />
+								<div class="pp-slide-text">
+									<p class="pixel-font pp-en mb-1">NO.04 ｜ PENGUBIT</p>
+									<h3 class="mb-2">企企<span class="pp-tag ms-2" style="--c: #fff">水屬性</span></h3>
+									<p class="mb-3">走路搖搖晃晃，游泳卻是一流高手。</p>
+									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
+								</div>
+							</div>
+						</div>
+						<div class="carousel-item">
+							<div class="pp-slide" style="background: #fff200">
+								<img src="images/pets/chick.svg" alt="電電雞的像素圖" class="pp-slide-img" />
+								<div class="pp-slide-text">
+									<p class="pixel-font pp-en mb-1">NO.06 ｜ VOLTCHICK</p>
+									<h3 class="mb-2">電電雞<span class="pp-tag ms-2" style="--c: #fff">電屬性</span></h3>
+									<p class="mb-3">羽毛會放電，摸之前先深呼吸。</p>
+									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">上一張</span>
+					</button>
+					<button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+						<span class="carousel-control-next-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">下一張</span>
+					</button>
+				</div>
+			</div>
+		</section>
 
 		<!-- 步驟 3：圖鑑區（Grid + Card）。data-type 留給步驟 4 的分類篩選使用 -->
 		<section class="py-5" id="dex">
