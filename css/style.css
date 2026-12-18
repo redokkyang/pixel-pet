@@ -659,6 +659,10 @@ section {
 .pp-farm-pet {
 	position: absolute;
 	z-index: 3;
+	padding: 0; /* 它是 <button>，要清掉預設的框與背景 */
+	border: 0;
+	background: none;
+	cursor: pointer;
 	left: calc(var(--u) * var(--x));
 	top: calc(var(--u) * 53);
 	width: calc(var(--u) * 12);
@@ -669,6 +673,40 @@ section {
 	animation: farm-hop 0.9s steps(2) infinite;
 	animation-delay: var(--d, 0s);
 }
+.pp-farm-pet img {
+	display: block;
+	width: 100%;
+	image-rendering: pixelated;
+}
+/* 點擊後頭上的名字泡泡 */
+.pp-farm-name {
+	display: none;
+	position: absolute;
+	left: 50%;
+	bottom: 100%;
+	transform: translate(-50%, -0.6em);
+	padding: 0.25rem 0.55rem;
+	background: #fff;
+	color: var(--pp-ink);
+	border: 3px solid var(--pp-ink);
+	box-shadow: 3px 3px 0 var(--pp-pink);
+	font-size: clamp(0.6rem, 1.9cqw, 1.15rem);
+	white-space: nowrap;
+	pointer-events: none;
+}
+.pp-farm-name::after { /* 小尾巴 */
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -0.45em;
+	width: 0.6em;
+	height: 0.6em;
+	background: #fff;
+	border-right: 3px solid var(--pp-ink);
+	border-bottom: 3px solid var(--pp-ink);
+	transform: translateX(-50%) rotate(45deg);
+}
+.pp-farm-pet.is-named .pp-farm-name { display: block; }
 @keyframes farm-hop {
 	50% { margin-top: calc(var(--u) * -1.5); }
 }

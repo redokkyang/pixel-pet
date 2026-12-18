@@ -120,8 +120,11 @@ const FARM_X = [50, 63, 76, 89, 102, 115]; // 水平位置（單位 u = 場景�
 function renderFarm() {
 	$("#farmPets").innerHTML = PETS.map(
 		(p, i) =>
-			`<img class="pp-farm-pet" data-speed="0.75"
-				src="images/pets/${p.id}.svg" alt="" style="--x: ${FARM_X[i % FARM_X.length]}; --d: ${(i * 0.3).toFixed(1)}s" />`
+			`<button type="button" class="pp-farm-pet" data-speed="0.75" aria-label="${p.name}"
+				style="--x: ${FARM_X[i % FARM_X.length]}; --d: ${(i * 0.3).toFixed(1)}s">
+				<img src="images/pets/${p.id}.svg" alt="" />
+				<span class="pp-farm-name">${p.name}</span>
+			</button>`
 	).join("");
 }
 
@@ -269,6 +272,22 @@ function initFarmFollow() {
 	});
 }
 
+// --- 點莊園裡的動物：頭上跳出名字，2 秒後自動消失，再點一次也會收起來 ---
+function initFarmNames() {
+	let timer;
+	$("#farmPets").addEventListener("click", (e) => {
+		const pet = e.target.closest(".pp-farm-pet");
+		if (!pet) return;
+		const willShow = !pet.classList.contains("is-named");
+		$$(".pp-farm-pet.is-named").forEach((el) => el.classList.remove("is-named")); // 同時只顯示一個
+		clearTimeout(timer);
+		if (willShow) {
+			pet.classList.add("is-named");
+			timer = setTimeout(() => pet.classList.remove("is-named"), 2000);
+		}
+	});
+}
+
 /* ===== 5. 初始化 ===== */
 renderHeroPets();
 renderTabs();
@@ -278,3 +297,4 @@ renderAdoptOptions();
 renderFarm();
 initParallax();
 initFarmFollow();
+initFarmNames();
