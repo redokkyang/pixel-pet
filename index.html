@@ -41,7 +41,7 @@
 			}
 
 			body {
-				background: var(--pp-bg);
+				background: #fffbcc;
 				color: var(--pp-ink);
 				font-family: "Cubic 11", sans-serif;
 				font-size: 1.05rem;
@@ -185,9 +185,6 @@
 			}
 
 			/* ===== 圖鑑區：淡黃底 + 各屬性專屬顏色 ===== */
-			#dex {
-				background: #fffbcc;
-			}
 			#dex .pp-section-title {
 				border-bottom-color: var(--pp-pink);
 			}
@@ -452,9 +449,17 @@
 			.pp-float {
 				position: fixed;
 				inset: 0;
-				z-index: 900; /* 在內容之上、Navbar(1020) 與 Modal(1055) 之下 */
+				z-index: 0; /* 放在所有內容後面，不會擋到文字 */
 				overflow: hidden;
 				pointer-events: none; /* 不會擋到點擊 */
+			}
+			/* 內容區塊要有 position 才能疊在漂浮層上面 */
+			.pp-hero,
+			.pp-checker,
+			.pp-checker-bp,
+			section {
+				position: relative;
+				z-index: 1;
 			}
 			.pp-float img {
 				position: absolute;
