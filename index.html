@@ -230,6 +230,40 @@
 				border-width: 3px;
 				box-shadow: 3px 3px 0 var(--pp-ink);
 			}
+
+			/* ===== 卡片大小調整：一排三張 ===== */
+			.pp-dex-container {
+				max-width: 960px;
+			}
+			.pp-en {
+				font-size: 0.6rem;
+			}
+			.pp-pet-img {
+				padding: 1rem;
+			}
+
+			/* ===== 步驟 4：分類頁籤 ===== */
+			.pp-tabs {
+				gap: 0.75rem;
+			}
+			.pp-tabs .nav-link {
+				font-family: var(--pp-font-pixel);
+				font-size: 0.7rem;
+				color: var(--pp-ink);
+				background: #fff;
+				border: 4px solid var(--pp-ink);
+				border-radius: 0;
+				box-shadow: 4px 4px 0 var(--pp-ink);
+			}
+			.pp-tabs .nav-link:hover {
+				background: var(--pp-yellow);
+			}
+			.pp-tabs .nav-link.active {
+				background: var(--pp-purple);
+				color: var(--pp-yellow);
+				transform: translate(4px, 4px);
+				box-shadow: none;
+			}
 		</style>
 	</head>
 	<body>
@@ -283,72 +317,81 @@
 
 		<!-- 步驟 3：圖鑑區（Grid + Card）。data-type 留給步驟 4 的分類篩選使用 -->
 		<section class="py-5" id="dex">
-			<div class="container">
-				<h2 class="pixel-font pp-section-title mb-5">寵物圖鑑</h2>
-				<div class="row g-4">
-					<div class="col-6 col-md-4 col-xl-2" data-type="normal">
+			<div class="container pp-dex-container">
+				<h2 class="pixel-font pp-section-title mb-4">寵物圖鑑</h2>
+				<!-- 步驟 4：分類頁籤（Nav pills 外觀 + 自己寫的篩選 JS） -->
+				<ul class="nav nav-pills pp-tabs mb-5" id="typeTabs">
+					<li class="nav-item"><button class="nav-link active" type="button" data-filter="all">全部</button></li>
+					<li class="nav-item"><button class="nav-link" type="button" data-filter="normal">一般</button></li>
+					<li class="nav-item"><button class="nav-link" type="button" data-filter="fire">火</button></li>
+					<li class="nav-item"><button class="nav-link" type="button" data-filter="water">水</button></li>
+					<li class="nav-item"><button class="nav-link" type="button" data-filter="grass">草</button></li>
+					<li class="nav-item"><button class="nav-link" type="button" data-filter="electric">電</button></li>
+				</ul>
+				<div class="row g-4" id="petGrid">
+					<div class="col-6 col-md-4" data-type="normal">
 						<div class="card pp-card h-100">
 							<img src="images/pets/cat.svg" class="card-img-top pp-pet-img" alt="豆豆貓的像素圖" />
-							<div class="card-body p-2 p-md-3">
+							<div class="card-body p-3">
 								<p class="pixel-font pp-en mb-1">MEOWBIT</p>
-								<h6 class="card-title mb-1">豆豆貓</h6>
-								<p class="card-text small mb-2"><span class="pp-tag">屬性：一般</span><br />愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
+								<h5 class="card-title mb-1">豆豆貓</h5>
+								<p class="card-text mb-3"><span class="pp-tag">屬性：一般</span><br />愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-6 col-md-4 col-xl-2" data-type="fire">
+					<div class="col-6 col-md-4" data-type="fire">
 						<div class="card pp-card h-100">
 							<img src="images/pets/shiba.svg" class="card-img-top pp-pet-img" alt="柴柴的像素圖" />
-							<div class="card-body p-2 p-md-3">
+							<div class="card-body p-3">
 								<p class="pixel-font pp-en mb-1">SHIBYTE</p>
-								<h6 class="card-title mb-1">柴柴</h6>
-								<p class="card-text small mb-2"><span class="pp-tag">屬性：火</span><br />尾巴會冒出小火花，開心時整隻暖呼呼。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
+								<h5 class="card-title mb-1">柴柴</h5>
+								<p class="card-text mb-3"><span class="pp-tag">屬性：火</span><br />尾巴會冒出小火花，開心時整隻暖呼呼。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-6 col-md-4 col-xl-2" data-type="grass">
+					<div class="col-6 col-md-4" data-type="grass">
 						<div class="card pp-card h-100">
 							<img src="images/pets/frog.svg" class="card-img-top pp-pet-img" alt="呱呱蛙的像素圖" />
-							<div class="card-body p-2 p-md-3">
+							<div class="card-body p-3">
 								<p class="pixel-font pp-en mb-1">FROGGLE</p>
-								<h6 class="card-title mb-1">呱呱蛙</h6>
-								<p class="card-text small mb-2"><span class="pp-tag">屬性：草</span><br />雨天最有精神，背上偶爾會長出小葉子。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
+								<h5 class="card-title mb-1">呱呱蛙</h5>
+								<p class="card-text mb-3"><span class="pp-tag">屬性：草</span><br />雨天最有精神，背上偶爾會長出小葉子。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-6 col-md-4 col-xl-2" data-type="water">
+					<div class="col-6 col-md-4" data-type="water">
 						<div class="card pp-card h-100">
 							<img src="images/pets/penguin.svg" class="card-img-top pp-pet-img" alt="企企的像素圖" />
-							<div class="card-body p-2 p-md-3">
+							<div class="card-body p-3">
 								<p class="pixel-font pp-en mb-1">PENGUBIT</p>
-								<h6 class="card-title mb-1">企企</h6>
-								<p class="card-text small mb-2"><span class="pp-tag">屬性：水</span><br />走路搖搖晃晃，卻是游泳高手。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
+								<h5 class="card-title mb-1">企企</h5>
+								<p class="card-text mb-3"><span class="pp-tag">屬性：水</span><br />走路搖搖晃晃，卻是游泳高手。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-6 col-md-4 col-xl-2" data-type="normal">
+					<div class="col-6 col-md-4" data-type="normal">
 						<div class="card pp-card h-100">
 							<img src="images/pets/bunny.svg" class="card-img-top pp-pet-img" alt="棉花兔的像素圖" />
-							<div class="card-body p-2 p-md-3">
+							<div class="card-body p-3">
 								<p class="pixel-font pp-en mb-1">BUNNYBIT</p>
-								<h6 class="card-title mb-1">棉花兔</h6>
-								<p class="card-text small mb-2"><span class="pp-tag">屬性：一般</span><br />耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
+								<h5 class="card-title mb-1">棉花兔</h5>
+								<p class="card-text mb-3"><span class="pp-tag">屬性：一般</span><br />耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-6 col-md-4 col-xl-2" data-type="electric">
+					<div class="col-6 col-md-4" data-type="electric">
 						<div class="card pp-card h-100">
 							<img src="images/pets/chick.svg" class="card-img-top pp-pet-img" alt="電電雞的像素圖" />
-							<div class="card-body p-2 p-md-3">
+							<div class="card-body p-3">
 								<p class="pixel-font pp-en mb-1">VOLTCHICK</p>
-								<h6 class="card-title mb-1">電電雞</h6>
-								<p class="card-text small mb-2"><span class="pp-tag">屬性：電</span><br />羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
+								<h5 class="card-title mb-1">電電雞</h5>
+								<p class="card-text mb-3"><span class="pp-tag">屬性：電</span><br />羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
 							</div>
 						</div>
 					</div>
@@ -363,5 +406,27 @@
 			integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ"
 			crossorigin="anonymous"
 		></script>
+
+		<!-- 步驟 4：篩選邏輯 -->
+		<script>
+			const tabButtons = document.querySelectorAll("#typeTabs [data-filter]");
+			const petCols = document.querySelectorAll("#petGrid [data-type]");
+
+			tabButtons.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					const filter = btn.dataset.filter; // all / fire / water ...
+
+					// 1. 切換按鈕的 active 樣式
+					tabButtons.forEach((b) => b.classList.remove("active"));
+					btn.classList.add("active");
+
+					// 2. 不符合的卡片加上 d-none（Bootstrap 的隱藏 class）
+					petCols.forEach((col) => {
+						const hide = filter !== "all" && col.dataset.type !== filter;
+						col.classList.toggle("d-none", hide);
+					});
+				});
+			});
+		</script>
 	</body>
 </html>
