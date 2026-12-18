@@ -115,13 +115,12 @@ function renderAdoptOptions() {
 		PETS.map((p) => `<option value="${p.id}">${p.name}（${typeLabel(p.type)}）</option>`).join("");
 }
 
-// 動物莊園：把 PETS 排在草地上，其中幾隻會左右散步
+// 動物莊園：把 PETS 排在草地上（會原地跳，並跟著滑鼠左右移動）
 const FARM_X = [50, 63, 76, 89, 102, 115]; // 水平位置（單位 u = 場景寬 / 160）
-const FARM_WALKERS = ["bunny", "frog", "penguin"];
 function renderFarm() {
 	$("#farmPets").innerHTML = PETS.map(
 		(p, i) =>
-			`<img class="pp-farm-pet${FARM_WALKERS.includes(p.id) ? " is-walker" : ""}" data-speed="0.75"
+			`<img class="pp-farm-pet" data-speed="0.75"
 				src="images/pets/${p.id}.svg" alt="" style="--x: ${FARM_X[i % FARM_X.length]}; --d: ${(i * 0.3).toFixed(1)}s" />`
 	).join("");
 }
@@ -232,6 +231,44 @@ function initParallax() {
 	updateParallax();
 }
 
+// --- 莊園動物跟著滑鼠：整群一起左右移動，越後面的越慢追上，看起來像排隊跟著走 ---
+function initFarmFollow() {
+	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+	const farm = $("#farm");
+	const pets = [...$$(".pp-farm-pet")];
+	const cur = pets.map(() => 0); // 每隻目前的位移（單位 u）
+	let target = 0; // 整群的目標位移
+	let running = false;
+
+	function step() {
+		let moving = false;
+		pets.forEach((el, i) => {
+			cur[i] += (target - cur[i]) * Math.max(0.05, 0.16 - i * 0.02); // 每隻追的速度不同
+			if (Math.abs(target - cur[i]) > 0.02) moving = true;
+			el.style.setProperty("--fx", cur[i].toFixed(2));
+		});
+		running = moving;
+		if (moving) requestAnimationFrame(step);
+	}
+	function go() {
+		if (!running) {
+			running = true;
+			requestAnimationFrame(step);
+		}
+	}
+
+	farm.addEventListener("pointermove", (e) => {
+		const box = farm.getBoundingClientRect();
+		const f = (e.clientX - box.left) / box.width; // 滑鼠在場景裡的位置 0~1
+		target = -50 + f * 83; // 限制範圍，整群不會跑出畫面（寵物最左 50u、最右 127u）
+		go();
+	});
+	farm.addEventListener("pointerleave", () => {
+		target = 0; // 滑鼠離開，回到原位
+		go();
+	});
+}
+
 /* ===== 5. 初始化 ===== */
 renderHeroPets();
 renderTabs();
@@ -240,3 +277,4 @@ renderCarousel();
 renderAdoptOptions();
 renderFarm();
 initParallax();
+initFarmFollow();
