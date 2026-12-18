@@ -53,7 +53,7 @@
 | 7 | Accordion | FAQ、養成須知 | 完成 |
 | 8 | Form | `form-control`、`form-select`、驗證樣式 | 完成 |
 | 9 | Badge / Progress / Toast | 屬性標籤、能力值條、送出回饋 | 完成 |
-| 10 | Footer + 響應式檢查 | 手機／平板／桌機三種寬度 | Footer 完成，檢查中 |
+| 10 | Footer + 響應式檢查 | 手機／平板／桌機三種寬度 | 完成 |
 
 ## 4.5 視差（Parallax）
 

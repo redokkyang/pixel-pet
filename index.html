@@ -565,6 +565,7 @@
 			.pp-b6 { left: 3%; top: 42%; width: 64px; height: 64px; background: repeating-conic-gradient(var(--pp-purple) 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
 			@media (max-width: 767px) {
 				.pp-b4,
+				.pp-b5,
 				.pp-b6 {
 					display: none;
 				}
@@ -676,6 +677,32 @@
 			@media (prefers-reduced-motion: reduce) {
 				html {
 					scroll-behavior: auto;
+				}
+			}
+
+			/* ===== 手機版細節修正 ===== */
+			@media (max-width: 991px) {
+				/* 輪播箭頭移到底部兩側，不壓到文字 */
+				.pp-carousel .carousel-control-prev,
+				.pp-carousel .carousel-control-next {
+					align-items: flex-end;
+					padding-bottom: 0.6rem;
+					width: 3.5rem;
+				}
+				.pp-slide {
+					padding-inline: 1.5rem;
+				}
+			}
+			@media (max-width: 575px) {
+				/* 分類頁籤縮小，六個按鈕排成一行 */
+				.pp-tabs {
+					gap: 0.4rem;
+				}
+				.pp-tabs .nav-link {
+					font-size: 0.8rem;
+					padding: 0.4rem 0.6rem;
+					border-width: 3px;
+					box-shadow: 3px 3px 0 var(--pp-ink);
 				}
 			}
 		</style>
