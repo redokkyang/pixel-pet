@@ -580,16 +580,53 @@
 					display: none;
 				}
 			}
+
+			/* ===== 步驟 8：表單 ===== */
+			.pp-form .form-label {
+				font-weight: 400;
+			}
+			.pp-form .form-control,
+			.pp-form .form-select {
+				border: 3px solid var(--pp-ink);
+				border-radius: 0;
+			}
+			.pp-form .form-control:focus,
+			.pp-form .form-select:focus {
+				border-color: var(--pp-ink);
+				box-shadow: 4px 4px 0 var(--pp-yellow);
+			}
+			.pp-form .form-check-input {
+				border: 3px solid var(--pp-ink);
+				width: 1.3em;
+				height: 1.3em;
+			}
+			.pp-form .form-check-input[type="checkbox"] {
+				border-radius: 0;
+			}
+			.pp-form .form-check-input:checked {
+				background-color: var(--pp-purple);
+				border-color: var(--pp-ink);
+			}
+			.pp-form .form-check-input:focus {
+				box-shadow: 0 0 0 0.2rem rgba(255, 242, 0, 0.7);
+			}
+			#adoptAlert .alert {
+				border: 4px solid var(--pp-ink);
+				border-radius: 0;
+				background: var(--pp-yellow);
+				color: var(--pp-ink);
+				box-shadow: 5px 5px 0 var(--pp-ink);
+			}
 		</style>
 	</head>
 	<body>
 		<!-- 全站漂浮裝飾（固定在畫面上、不擋操作） -->
 		<div class="pp-float" aria-hidden="true">
-			<img data-range="300" src="images/deco/star.svg" alt="" style="left: 14%; top: 32%; --s: 36px; --dur: 10s; --delay: 0s; --dx: 90px; --dy: -60px" />
+			<img data-range="500" src="images/deco/star.svg" alt="" style="left: 14%; top: 32%; --s: 36px; --dur: 10s; --delay: 0s; --dx: 90px; --dy: -60px" />
 			<img data-range="-400" src="images/deco/heart.svg" alt="" style="left: 34%; top: 68%; --s: 32px; --dur: 12s; --delay: 2s; --dx: -80px; --dy: -70px" />
 			<img data-range="500" src="images/deco/sparkle.svg" alt="" style="left: 58%; top: 22%; --s: 40px; --dur: 9s; --delay: 1s; --dx: 70px; --dy: 60px" />
 			<img data-range="-300" src="images/deco/gem.svg" alt="" style="left: 78%; top: 58%; --s: 32px; --dur: 11s; --delay: 3s; --dx: -90px; --dy: -50px" />
-			<img data-range="350" src="images/deco/coin.svg" alt="" class="d-none d-md-block" style="left: 90%; top: 30%; --s: 32px; --dur: 10s; --delay: 1.5s; --dx: -60px; --dy: 80px" />
+			<img data-range="500" src="images/deco/coin.svg" alt="" class="d-none d-md-block" style="left: 90%; top: 30%; --s: 32px; --dur: 10s; --delay: 1.5s; --dx: -60px; --dy: 80px" />
 			<img data-range="-250" src="images/deco/heart.svg" alt="" class="d-none d-md-block" style="left: 50%; top: 50%; --s: 28px; --dur: 13s; --delay: 4s; --dx: 80px; --dy: -80px" />
 		</div>
 
@@ -906,6 +943,71 @@
 			</div>
 		</section>
 
+		<!-- 步驟 8：領養預約（Form + Bootstrap 驗證） -->
+		<section class="py-5" id="adopt">
+			<div class="container pp-dex-container">
+				<h2 class="pixel-font pp-section-title mb-4">領養預約</h2>
+				<div id="adoptAlert"></div>
+				<form class="pixel-box pp-form p-4 p-md-5 needs-validation" id="adoptForm" novalidate>
+					<div class="row g-4">
+						<div class="col-md-6">
+							<label for="adoptName" class="form-label">你的名字</label>
+							<input type="text" class="form-control" id="adoptName" placeholder="例如：小明" required />
+							<div class="invalid-feedback">請輸入名字</div>
+						</div>
+						<div class="col-md-6">
+							<label for="adoptEmail" class="form-label">Email</label>
+							<input type="email" class="form-control" id="adoptEmail" placeholder="name@example.com" required />
+							<div class="invalid-feedback">請輸入正確的 Email</div>
+						</div>
+						<div class="col-md-6">
+							<label for="adoptPet" class="form-label">想領養的寵物</label>
+							<select class="form-select" id="adoptPet" required>
+								<option value="" selected disabled>請選擇…</option>
+								<option value="cat">豆豆貓（一般）</option>
+								<option value="shiba">柴柴（火）</option>
+								<option value="frog">呱呱蛙（草）</option>
+								<option value="penguin">企企（水）</option>
+								<option value="bunny">棉花兔（一般）</option>
+								<option value="chick">電電雞（電）</option>
+							</select>
+							<div class="invalid-feedback">請選擇一隻寵物</div>
+						</div>
+						<div class="col-md-6">
+							<label for="adoptDate" class="form-label">預約日期</label>
+							<input type="date" class="form-control" id="adoptDate" required />
+							<div class="invalid-feedback">請選擇今天以後的日期</div>
+						</div>
+						<div class="col-12">
+							<p class="form-label mb-2">領養方式</p>
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" type="radio" name="adoptWay" id="wayStore" value="到店" checked />
+								<label class="form-check-label" for="wayStore">到店領養</label>
+							</div>
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" type="radio" name="adoptWay" id="wayOnline" value="線上" />
+								<label class="form-check-label" for="wayOnline">線上領養</label>
+							</div>
+						</div>
+						<div class="col-12">
+							<label for="adoptMsg" class="form-label">想對寵物說的話（選填）</label>
+							<textarea class="form-control" id="adoptMsg" rows="3" placeholder="例如：我會每天陪你玩！"></textarea>
+						</div>
+						<div class="col-12">
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox" id="adoptAgree" required />
+								<label class="form-check-label" for="adoptAgree">我會好好照顧牠，每天陪牠玩</label>
+								<div class="invalid-feedback">需要勾選才能送出</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<button type="submit" class="btn btn-pixel btn-pixel-pink">送出預約</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</section>
+
 		<!-- 步驟 6：寵物詳情 Modal（整頁共用一個，內容由 JS 填入） -->
 		<div class="modal fade" id="petModal" tabindex="-1" aria-labelledby="petModalTitle" aria-hidden="true">
 			<div class="modal-dialog modal-dialog-centered modal-lg">
@@ -1029,6 +1131,41 @@
 				);
 				updateParallax();
 			}
+		</script>
+
+		<!-- 步驟 8：表單驗證與送出 -->
+		<script>
+			const adoptForm = document.getElementById("adoptForm");
+			const adoptPet = document.getElementById("adoptPet");
+			const adoptDate = document.getElementById("adoptDate");
+
+			// 日期最早只能選今天（用本地時間組出 YYYY-MM-DD）
+			const now = new Date();
+			adoptDate.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+
+			adoptForm.addEventListener("submit", (event) => {
+				event.preventDefault(); // 先擋掉瀏覽器預設的送出
+				if (!adoptForm.checkValidity()) {
+					adoptForm.classList.add("was-validated"); // 顯示紅／綠驗證樣式
+					return;
+				}
+				const petName = adoptPet.options[adoptPet.selectedIndex].text;
+				const name = document.getElementById("adoptName").value;
+				document.getElementById("adoptAlert").innerHTML = `
+					<div class="alert alert-dismissible fade show mb-4" role="alert">
+						預約成功！${name}，我們會在 ${adoptDate.value} 迎接 <strong>${petName}</strong> 回家。
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="關閉"></button>
+					</div>`;
+				adoptForm.reset();
+				adoptForm.classList.remove("was-validated");
+			});
+
+			// 在 Modal 裡按「預約領養」，自動幫忙選好那隻寵物
+			let lastPet = "";
+			petModal.addEventListener("show.bs.modal", (e) => (lastPet = e.relatedTarget.dataset.pet));
+			document.querySelector("#petModal .modal-footer a").addEventListener("click", () => {
+				adoptPet.value = lastPet;
+			});
 		</script>
 	</body>
 </html>
