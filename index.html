@@ -112,13 +112,15 @@
 
 			/* ===== 步驟 2：Hero ===== */
 			.pp-hero {
-				padding: 5rem 0 4rem;
+				padding: 4rem 0 3.5rem;
 				text-align: center;
+				background: var(--pp-blue);
+				color: #fff;
 			}
 			.pp-hero h1 {
 				font-size: clamp(1.8rem, 6vw, 3.5rem);
-				color: var(--pp-purple);
-				text-shadow: 4px 4px 0 var(--pp-pink);
+				color: var(--pp-yellow);
+				text-shadow: 4px 4px 0 var(--pp-purple);
 			}
 			.pp-hero .lead {
 				max-width: 36rem;
@@ -127,7 +129,7 @@
 			.pp-blink {
 				font-family: var(--pp-font-pixel);
 				font-size: 0.75rem;
-				color: var(--pp-blue);
+				color: #fff;
 				animation: pp-blink 1s steps(2, start) infinite;
 			}
 			@keyframes pp-blink {
@@ -159,6 +161,74 @@
 				border-bottom: 4px solid var(--pp-ink);
 				image-rendering: pixelated;
 				background: repeating-conic-gradient(#d6f1fc 0 25%, #fff 0 50%) 0 0 / 24px 24px;
+			}
+
+			.btn-pixel-yellow {
+				background: var(--pp-yellow);
+				color: var(--pp-ink);
+			}
+			.btn-pixel-yellow:hover {
+				color: var(--pp-purple);
+			}
+			.pp-checker-bp {
+				height: 32px;
+				background: repeating-conic-gradient(var(--pp-blue) 0 25%, var(--pp-purple) 0 50%) 0 0 / 32px 32px;
+			}
+
+			/* ===== 圖鑑區：淡黃底 + 各屬性專屬顏色 ===== */
+			#dex {
+				background: #fffbcc;
+			}
+			#dex .pp-section-title {
+				border-bottom-color: var(--pp-pink);
+			}
+			[data-type="normal"] {
+				--c: var(--pp-pink);
+				--c-light: #ffd3e2;
+			}
+			[data-type="fire"] {
+				--c: #ff8a1f;
+				--c-light: #ffe0c2;
+			}
+			[data-type="grass"] {
+				--c: #3ddc84;
+				--c-light: #c9f5dc;
+			}
+			[data-type="water"] {
+				--c: var(--pp-blue);
+				--c-light: #c4ecfb;
+			}
+			[data-type="electric"] {
+				--c: var(--pp-yellow);
+				--c-light: #fff8a0;
+			}
+			.pp-card {
+				box-shadow: 5px 5px 0 var(--c, var(--pp-pink));
+			}
+			.pp-card:hover {
+				box-shadow: 8px 8px 0 var(--c, var(--pp-pink));
+			}
+			.pp-pet-img {
+				padding: 0.5rem;
+				background: repeating-conic-gradient(var(--c-light) 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+			}
+			.pp-en {
+				font-size: 0.5rem;
+				color: var(--pp-purple);
+			}
+			.pp-tag {
+				display: inline-block;
+				padding: 0 0.4rem;
+				margin-bottom: 0.25rem;
+				font-weight: 700;
+				background: var(--c);
+				border: 2px solid var(--pp-ink);
+			}
+			.pp-btn-sm {
+				font-size: 0.5rem;
+				padding: 0.5rem 0.7rem;
+				border-width: 3px;
+				box-shadow: 3px 3px 0 var(--pp-ink);
 			}
 		</style>
 	</head>
@@ -205,7 +275,7 @@
 				<p class="lead">收集每一隻像素寵物，查看屬性與能力值，帶一隻回家吧！</p>
 				<div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
 					<a href="#dex" class="btn btn-pixel btn-pixel-pink">瀏覽圖鑑</a>
-					<a href="#adopt" class="btn btn-pixel btn-pixel-blue">預約領養</a>
+					<a href="#adopt" class="btn btn-pixel btn-pixel-yellow">預約領養</a>
 				</div>
 			</div>
 		</header>
@@ -216,75 +286,76 @@
 			<div class="container">
 				<h2 class="pixel-font pp-section-title mb-5">寵物圖鑑</h2>
 				<div class="row g-4">
-					<div class="col-12 col-sm-6 col-lg-4" data-type="normal">
+					<div class="col-6 col-md-4 col-xl-2" data-type="normal">
 						<div class="card pp-card h-100">
 							<img src="images/pets/cat.svg" class="card-img-top pp-pet-img" alt="豆豆貓的像素圖" />
-							<div class="card-body">
-								<p class="pixel-font small mb-1 text-secondary">MEOWBIT</p>
-								<h5 class="card-title">豆豆貓</h5>
-								<p class="card-text">屬性：一般｜愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							<div class="card-body p-2 p-md-3">
+								<p class="pixel-font pp-en mb-1">MEOWBIT</p>
+								<h6 class="card-title mb-1">豆豆貓</h6>
+								<p class="card-text small mb-2"><span class="pp-tag">屬性：一般</span><br />愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4" data-type="fire">
+					<div class="col-6 col-md-4 col-xl-2" data-type="fire">
 						<div class="card pp-card h-100">
 							<img src="images/pets/shiba.svg" class="card-img-top pp-pet-img" alt="柴柴的像素圖" />
-							<div class="card-body">
-								<p class="pixel-font small mb-1 text-secondary">SHIBYTE</p>
-								<h5 class="card-title">柴柴</h5>
-								<p class="card-text">屬性：火｜尾巴會冒出小火花，開心時整隻暖呼呼。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							<div class="card-body p-2 p-md-3">
+								<p class="pixel-font pp-en mb-1">SHIBYTE</p>
+								<h6 class="card-title mb-1">柴柴</h6>
+								<p class="card-text small mb-2"><span class="pp-tag">屬性：火</span><br />尾巴會冒出小火花，開心時整隻暖呼呼。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4" data-type="grass">
+					<div class="col-6 col-md-4 col-xl-2" data-type="grass">
 						<div class="card pp-card h-100">
 							<img src="images/pets/frog.svg" class="card-img-top pp-pet-img" alt="呱呱蛙的像素圖" />
-							<div class="card-body">
-								<p class="pixel-font small mb-1 text-secondary">FROGGLE</p>
-								<h5 class="card-title">呱呱蛙</h5>
-								<p class="card-text">屬性：草｜雨天最有精神，背上偶爾會長出小葉子。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							<div class="card-body p-2 p-md-3">
+								<p class="pixel-font pp-en mb-1">FROGGLE</p>
+								<h6 class="card-title mb-1">呱呱蛙</h6>
+								<p class="card-text small mb-2"><span class="pp-tag">屬性：草</span><br />雨天最有精神，背上偶爾會長出小葉子。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4" data-type="water">
+					<div class="col-6 col-md-4 col-xl-2" data-type="water">
 						<div class="card pp-card h-100">
 							<img src="images/pets/penguin.svg" class="card-img-top pp-pet-img" alt="企企的像素圖" />
-							<div class="card-body">
-								<p class="pixel-font small mb-1 text-secondary">PENGUBIT</p>
-								<h5 class="card-title">企企</h5>
-								<p class="card-text">屬性：水｜走路搖搖晃晃，卻是游泳高手。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							<div class="card-body p-2 p-md-3">
+								<p class="pixel-font pp-en mb-1">PENGUBIT</p>
+								<h6 class="card-title mb-1">企企</h6>
+								<p class="card-text small mb-2"><span class="pp-tag">屬性：水</span><br />走路搖搖晃晃，卻是游泳高手。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4" data-type="normal">
+					<div class="col-6 col-md-4 col-xl-2" data-type="normal">
 						<div class="card pp-card h-100">
 							<img src="images/pets/bunny.svg" class="card-img-top pp-pet-img" alt="棉花兔的像素圖" />
-							<div class="card-body">
-								<p class="pixel-font small mb-1 text-secondary">BUNNYBIT</p>
-								<h5 class="card-title">棉花兔</h5>
-								<p class="card-text">屬性：一般｜耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							<div class="card-body p-2 p-md-3">
+								<p class="pixel-font pp-en mb-1">BUNNYBIT</p>
+								<h6 class="card-title mb-1">棉花兔</h6>
+								<p class="card-text small mb-2"><span class="pp-tag">屬性：一般</span><br />耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
 							</div>
 						</div>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4" data-type="electric">
+					<div class="col-6 col-md-4 col-xl-2" data-type="electric">
 						<div class="card pp-card h-100">
 							<img src="images/pets/chick.svg" class="card-img-top pp-pet-img" alt="電電雞的像素圖" />
-							<div class="card-body">
-								<p class="pixel-font small mb-1 text-secondary">VOLTCHICK</p>
-								<h5 class="card-title">電電雞</h5>
-								<p class="card-text">屬性：電｜羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+							<div class="card-body p-2 p-md-3">
+								<p class="pixel-font pp-en mb-1">VOLTCHICK</p>
+								<h6 class="card-title mb-1">電電雞</h6>
+								<p class="card-text small mb-2"><span class="pp-tag">屬性：電</span><br />羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
+								<a href="#" class="btn btn-pixel btn-pixel-blue pp-btn-sm">查看詳情</a>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
+		<div class="pp-checker-bp"></div>
 
 		<!-- Bootstrap 5.1.1 JS -->
 		<script
