@@ -345,6 +345,7 @@
 				padding: 2.5rem 4rem 4rem;
 				text-align: center;
 				/* 像素格底：半透明白格疊在各張的底色上 */
+				background-color: var(--c); /* 顏色來自 data-type */
 				background-image: repeating-conic-gradient(rgba(255, 255, 255, 0.3) 0 25%, transparent 0 50%);
 				background-size: 48px 48px;
 			}
@@ -375,6 +376,9 @@
 			}
 			.pp-slide-text .pp-en {
 				color: var(--pp-ink);
+			}
+			.pp-slide .pp-tag {
+				--c: #fff; /* 輪播裡的屬性標籤用白底 */
 			}
 			/* 桌機：資訊平均分成三欄（圖｜介紹｜能力值） */
 			@media (min-width: 992px) {
@@ -728,14 +732,7 @@
 					<a href="#adopt" class="btn btn-pixel btn-pixel-yellow">預約領養</a>
 				</div>
 				<!-- Hero 跳跳小動物（純裝飾） -->
-				<div class="pp-hero-pets" aria-hidden="true">
-					<img src="images/pets/cat.svg" alt="" />
-					<img src="images/pets/shiba.svg" alt="" />
-					<img src="images/pets/frog.svg" alt="" />
-					<img src="images/pets/penguin.svg" alt="" />
-					<img src="images/pets/bunny.svg" alt="" />
-					<img src="images/pets/chick.svg" alt="" />
-				</div>
+				<div class="pp-hero-pets" id="heroPets" aria-hidden="true"></div>
 			</div>
 		</header>
 		<div class="pp-checker"></div>
@@ -747,91 +744,9 @@
 			</div>
 			<!-- 輪播放在 container 外面，才能左右滿版 -->
 				<div id="featuredCarousel" class="carousel slide pp-carousel" data-bs-ride="carousel" data-bs-interval="4000">
-					<div class="carousel-indicators">
-						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 張"></button>
-						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1" aria-label="第 2 張"></button>
-						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="2" aria-label="第 3 張"></button>
-						<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="3" aria-label="第 4 張"></button>
-					</div>
-					<div class="carousel-inner">
-						<div class="carousel-item active">
-							<div class="pp-slide" style="background-color: #ff8a1f">
-								<div class="pp-slide-pic">
-									<img src="images/pets/shiba.svg" alt="柴柴的像素圖" class="pp-slide-img" />
-								</div>
-								<div class="pp-slide-text">
-									<p class="pixel-font pp-en mb-1">NO.02 ｜ SHIBYTE</p>
-									<h3 class="mb-2">柴柴<span class="badge pp-tag ms-2" style="--c: #fff">火屬性</span></h3>
-									<p class="mb-3">尾巴會冒出小火花，冬天抱著牠超暖。</p>
-									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
-								</div>
-								<ul class="pp-stats list-unstyled mb-0">
-									<li><span>HP</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>攻擊</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>防禦</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 55%" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>可愛度</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-								</ul>
-							</div>
-						</div>
-						<div class="carousel-item">
-							<div class="pp-slide" style="background-color: #3ddc84">
-								<div class="pp-slide-pic">
-									<img src="images/pets/frog.svg" alt="呱呱蛙的像素圖" class="pp-slide-img" />
-								</div>
-								<div class="pp-slide-text">
-									<p class="pixel-font pp-en mb-1">NO.03 ｜ FROGGLE</p>
-									<h3 class="mb-2">呱呱蛙<span class="badge pp-tag ms-2" style="--c: #fff">草屬性</span></h3>
-									<p class="mb-3">下雨天最有精神，跳得又高又遠。</p>
-									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
-								</div>
-								<ul class="pp-stats list-unstyled mb-0">
-									<li><span>HP</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>攻擊</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>防禦</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>可愛度</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-								</ul>
-							</div>
-						</div>
-						<div class="carousel-item">
-							<div class="pp-slide" style="background-color: #00a6e8">
-								<div class="pp-slide-pic">
-									<img src="images/pets/penguin.svg" alt="企企的像素圖" class="pp-slide-img" />
-								</div>
-								<div class="pp-slide-text">
-									<p class="pixel-font pp-en mb-1">NO.04 ｜ PENGUBIT</p>
-									<h3 class="mb-2">企企<span class="badge pp-tag ms-2" style="--c: #fff">水屬性</span></h3>
-									<p class="mb-3">走路搖搖晃晃，游泳卻是一流高手。</p>
-									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
-								</div>
-								<ul class="pp-stats list-unstyled mb-0">
-									<li><span>HP</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>攻擊</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 55%" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>防禦</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>可愛度</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-								</ul>
-							</div>
-						</div>
-						<div class="carousel-item">
-							<div class="pp-slide" style="background-color: #fff200">
-								<div class="pp-slide-pic">
-									<img src="images/pets/chick.svg" alt="電電雞的像素圖" class="pp-slide-img" />
-								</div>
-								<div class="pp-slide-text">
-									<p class="pixel-font pp-en mb-1">NO.06 ｜ VOLTCHICK</p>
-									<h3 class="mb-2">電電雞<span class="badge pp-tag ms-2" style="--c: #fff">電屬性</span></h3>
-									<p class="mb-3">羽毛會放電，摸之前先深呼吸。</p>
-									<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
-								</div>
-								<ul class="pp-stats list-unstyled mb-0">
-									<li><span>HP</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>攻擊</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>防禦</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 45%" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-									<li><span>可愛度</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div></div></li>
-								</ul>
-							</div>
-						</div>
-					</div>
-					<button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+					<div class="carousel-indicators"></div>
+				<div class="carousel-inner"></div>
+				<button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
 						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
 						<span class="visually-hidden">上一張</span>
 					</button>
@@ -848,82 +763,8 @@
 			<div class="container pp-narrow">
 				<h2 class="pixel-font pp-section-title mb-4">寵物圖鑑</h2>
 				<!-- 步驟 4：分類頁籤（Nav pills 外觀 + 自己寫的篩選 JS） -->
-				<ul class="nav nav-pills pp-tabs mb-5" id="typeTabs">
-					<li class="nav-item"><button class="nav-link active" type="button" data-filter="all">全部</button></li>
-					<li class="nav-item"><button class="nav-link" type="button" data-filter="normal">一般</button></li>
-					<li class="nav-item"><button class="nav-link" type="button" data-filter="fire">火</button></li>
-					<li class="nav-item"><button class="nav-link" type="button" data-filter="water">水</button></li>
-					<li class="nav-item"><button class="nav-link" type="button" data-filter="grass">草</button></li>
-					<li class="nav-item"><button class="nav-link" type="button" data-filter="electric">電</button></li>
-				</ul>
-				<div class="row g-4" id="petGrid">
-					<div class="col-6 col-md-4" data-type="normal">
-						<div class="card pp-card h-100">
-							<img src="images/pets/cat.svg" class="card-img-top pp-pet-img" alt="豆豆貓的像素圖" />
-							<div class="card-body p-3">
-								<p class="pixel-font pp-en mb-1">MEOWBIT</p>
-								<h5 class="card-title mb-1">豆豆貓</h5>
-								<p class="card-text mb-3"><span class="badge pp-tag">屬性：一般</span><br />愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
-								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="cat">查看詳情</button>
-							</div>
-						</div>
-					</div>
-					<div class="col-6 col-md-4" data-type="fire">
-						<div class="card pp-card h-100">
-							<img src="images/pets/shiba.svg" class="card-img-top pp-pet-img" alt="柴柴的像素圖" />
-							<div class="card-body p-3">
-								<p class="pixel-font pp-en mb-1">SHIBYTE</p>
-								<h5 class="card-title mb-1">柴柴</h5>
-								<p class="card-text mb-3"><span class="badge pp-tag">屬性：火</span><br />尾巴會冒出小火花，開心時整隻暖呼呼。</p>
-								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="shiba">查看詳情</button>
-							</div>
-						</div>
-					</div>
-					<div class="col-6 col-md-4" data-type="grass">
-						<div class="card pp-card h-100">
-							<img src="images/pets/frog.svg" class="card-img-top pp-pet-img" alt="呱呱蛙的像素圖" />
-							<div class="card-body p-3">
-								<p class="pixel-font pp-en mb-1">FROGGLE</p>
-								<h5 class="card-title mb-1">呱呱蛙</h5>
-								<p class="card-text mb-3"><span class="badge pp-tag">屬性：草</span><br />雨天最有精神，背上偶爾會長出小葉子。</p>
-								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="frog">查看詳情</button>
-							</div>
-						</div>
-					</div>
-					<div class="col-6 col-md-4" data-type="water">
-						<div class="card pp-card h-100">
-							<img src="images/pets/penguin.svg" class="card-img-top pp-pet-img" alt="企企的像素圖" />
-							<div class="card-body p-3">
-								<p class="pixel-font pp-en mb-1">PENGUBIT</p>
-								<h5 class="card-title mb-1">企企</h5>
-								<p class="card-text mb-3"><span class="badge pp-tag">屬性：水</span><br />走路搖搖晃晃，卻是游泳高手。</p>
-								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="penguin">查看詳情</button>
-							</div>
-						</div>
-					</div>
-					<div class="col-6 col-md-4" data-type="normal">
-						<div class="card pp-card h-100">
-							<img src="images/pets/bunny.svg" class="card-img-top pp-pet-img" alt="棉花兔的像素圖" />
-							<div class="card-body p-3">
-								<p class="pixel-font pp-en mb-1">BUNNYBIT</p>
-								<h5 class="card-title mb-1">棉花兔</h5>
-								<p class="card-text mb-3"><span class="badge pp-tag">屬性：一般</span><br />耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
-								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="bunny">查看詳情</button>
-							</div>
-						</div>
-					</div>
-					<div class="col-6 col-md-4" data-type="electric">
-						<div class="card pp-card h-100">
-							<img src="images/pets/chick.svg" class="card-img-top pp-pet-img" alt="電電雞的像素圖" />
-							<div class="card-body p-3">
-								<p class="pixel-font pp-en mb-1">VOLTCHICK</p>
-								<h5 class="card-title mb-1">電電雞</h5>
-								<p class="card-text mb-3"><span class="badge pp-tag">屬性：電</span><br />羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
-								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="chick">查看詳情</button>
-							</div>
-						</div>
-					</div>
-				</div>
+				<ul class="nav nav-pills pp-tabs mb-5" id="typeTabs"></ul>
+				<div class="row g-4" id="petGrid"></div>
 			</div>
 		</section>
 		<div class="pp-checker-bp"></div>
@@ -1005,15 +846,7 @@
 						</div>
 						<div class="col-md-6">
 							<label for="adoptPet" class="form-label">想領養的寵物</label>
-							<select class="form-select" id="adoptPet" required>
-								<option value="" selected disabled>請選擇…</option>
-								<option value="cat">豆豆貓（一般）</option>
-								<option value="shiba">柴柴（火）</option>
-								<option value="frog">呱呱蛙（草）</option>
-								<option value="penguin">企企（水）</option>
-								<option value="bunny">棉花兔（一般）</option>
-								<option value="chick">電電雞（電）</option>
-							</select>
+							<select class="form-select" id="adoptPet" required></select>
 							<div class="invalid-feedback">請選擇一隻寵物</div>
 						</div>
 						<div class="col-md-6">
@@ -1082,7 +915,7 @@
 		<!-- 步驟 6：寵物詳情 Modal（整頁共用一個，內容由 JS 填入） -->
 		<div class="modal fade" id="petModal" tabindex="-1" aria-labelledby="petModalTitle" aria-hidden="true">
 			<div class="modal-dialog modal-dialog-centered modal-lg">
-				<div class="modal-content pp-modal">
+				<div class="modal-content pp-modal" id="petModalContent">
 					<div class="modal-header">
 						<h5 class="modal-title" id="petModalTitle"></h5>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
@@ -1102,7 +935,7 @@
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-pixel btn-pixel-yellow" data-bs-dismiss="modal">關閉</button>
-						<a href="#adopt" class="btn btn-pixel btn-pixel-pink" data-bs-dismiss="modal">預約領養</a>
+						<button type="button" class="btn btn-pixel btn-pixel-pink" id="modalAdoptBtn">預約領養</button>
 					</div>
 				</div>
 			</div>
@@ -1127,75 +960,199 @@
 			crossorigin="anonymous"
 		></script>
 
-		<!-- 步驟 4：篩選邏輯 -->
+		<!-- 主程式：資料、畫面產生、互動 -->
 		<script>
-			const tabButtons = document.querySelectorAll("#typeTabs [data-filter]");
-			const petCols = document.querySelectorAll("#petGrid [data-type]");
+			/* =========================================================
+			 * PIXEL PET 主程式
+			 * 1. 資料   2. 小工具   3. 畫面產生   4. 互動   5. 初始化
+			 * ========================================================= */
 
-			tabButtons.forEach((btn) => {
-				btn.addEventListener("click", () => {
-					const filter = btn.dataset.filter; // all / fire / water ...
+			/* ===== 1. 資料：所有寵物資訊只寫在這裡 ===== */
+			// 屬性（順序就是分類頁籤的順序；顏色由 CSS 的 [data-type] 決定）
+			const TYPES = {
+				normal: { label: "一般" },
+				fire: { label: "火" },
+				water: { label: "水" },
+				grass: { label: "草" },
+				electric: { label: "電" },
+			};
+			const STAT_LABELS = ["HP", "攻擊", "防禦", "可愛度"];
 
-					// 1. 切換按鈕的 active 樣式
-					tabButtons.forEach((b) => b.classList.remove("active"));
-					btn.classList.add("active");
+			// id 同時是圖檔名（images/pets/{id}.svg）；featured 為 true 的會出現在輪播
+			// short：卡片與輪播用的一句話；desc：詳情視窗用的完整介紹；stats 依序對應 STAT_LABELS
+			const PETS = [
+				{ id: "cat", name: "豆豆貓", en: "MEOWBIT", type: "normal", stats: [60, 55, 50, 95], featured: false,
+					short: "愛打瞌睡的黃色小貓，最愛曬太陽和追光點。",
+					desc: "一天要睡十八個小時，醒來第一件事是找太陽。最愛追逐光點，被叫名字時只會甩一下尾巴。" },
+				{ id: "shiba", name: "柴柴", en: "SHIBYTE", type: "fire", stats: [70, 85, 55, 90], featured: true,
+					short: "尾巴會冒出小火花，開心時整隻暖呼呼。",
+					desc: "尾巴會冒出小火花，開心時整隻暖呼呼。散步時一定要走自己選的路線，誰拉都不聽。" },
+				{ id: "frog", name: "呱呱蛙", en: "FROGGLE", type: "grass", stats: [65, 60, 70, 75], featured: true,
+					short: "雨天最有精神，背上偶爾會長出小葉子。",
+					desc: "雨天最有精神，背上偶爾會長出小葉子。跳得又高又遠，是圖鑑裡的跳遠冠軍。" },
+				{ id: "penguin", name: "企企", en: "PENGUBIT", type: "water", stats: [80, 55, 85, 85], featured: true,
+					short: "走路搖搖晃晃，卻是游泳高手。",
+					desc: "走路搖搖晃晃，卻是游泳高手。很怕熱，夏天會整天泡在水裡不肯出來。" },
+				{ id: "bunny", name: "棉花兔", en: "BUNNYBIT", type: "normal", stats: [55, 45, 50, 100], featured: false,
+					short: "耳朵軟綿綿，害羞時會把臉埋進耳朵裡。",
+					desc: "耳朵軟綿綿，害羞時會把臉埋進耳朵裡。可愛度是全圖鑑滿分，被摸摸會原地彈跳。" },
+				{ id: "chick", name: "電電雞", en: "VOLTCHICK", type: "electric", stats: [50, 70, 45, 95], featured: true,
+					short: "羽毛摩擦會產生靜電，摸牠要小心被電到。",
+					desc: "羽毛摩擦會產生靜電，摸牠要小心被電到。冬天是最受歡迎的天然暖暖包。" },
+			];
 
-					// 2. 不符合的卡片加上 d-none（Bootstrap 的隱藏 class）
-					petCols.forEach((col) => {
-						const hide = filter !== "all" && col.dataset.type !== filter;
-						col.classList.toggle("d-none", hide);
-					});
+			/* ===== 2. 小工具 ===== */
+			const $ = (selector) => document.querySelector(selector);
+			const $$ = (selector) => document.querySelectorAll(selector);
+			const typeLabel = (type) => TYPES[type].label;
+
+			// 能力值進度條。startEmpty 為 true 時寬度先設 0，之後再長到目標值（Modal 用）
+			const statBars = (stats, startEmpty = false) =>
+				stats
+					.map(
+						(v, i) =>
+							`<li><span>${STAT_LABELS[i]}</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" data-w="${v}" style="width: ${startEmpty ? 0 : v}%" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"></div></div></li>`
+					)
+					.join("");
+
+			/* ===== 3. 畫面產生：由 PETS 資料產生各區塊的 HTML ===== */
+			function renderHeroPets() {
+				$("#heroPets").innerHTML = PETS.map((p) => `<img src="images/pets/${p.id}.svg" alt="" />`).join("");
+			}
+
+			function renderTabs() {
+				const tabs = [{ key: "all", label: "全部" }, ...Object.entries(TYPES).map(([key, t]) => ({ key, label: t.label }))];
+				$("#typeTabs").innerHTML = tabs
+					.map((t, i) => `<li class="nav-item"><button class="nav-link${i === 0 ? " active" : ""}" type="button" data-filter="${t.key}">${t.label}</button></li>`)
+					.join("");
+			}
+
+			function renderCards() {
+				$("#petGrid").innerHTML = PETS.map(
+					(p) => `
+					<div class="col-6 col-md-4" data-type="${p.type}">
+						<div class="card pp-card h-100">
+							<img src="images/pets/${p.id}.svg" class="card-img-top pp-pet-img" alt="${p.name}的像素圖" />
+							<div class="card-body p-3">
+								<p class="pixel-font pp-en mb-1">${p.en}</p>
+								<h5 class="card-title mb-1">${p.name}</h5>
+								<p class="card-text mb-3"><span class="badge pp-tag">屬性：${typeLabel(p.type)}</span><br />${p.short}</p>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="${p.id}">查看詳情</button>
+							</div>
+						</div>
+					</div>`
+				).join("");
+			}
+
+			function renderCarousel() {
+				// 編號 NO.xx 取自該寵物在 PETS 裡的順序
+				const featured = PETS.map((pet, index) => ({ pet, no: index + 1 })).filter((x) => x.pet.featured);
+
+				$("#featuredCarousel .carousel-indicators").innerHTML = featured
+					.map((_, i) => `<button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="${i}"${i === 0 ? ' class="active" aria-current="true"' : ""} aria-label="第 ${i + 1} 張"></button>`)
+					.join("");
+
+				$("#featuredCarousel .carousel-inner").innerHTML = featured
+					.map(
+						({ pet: p, no }, i) => `
+					<div class="carousel-item${i === 0 ? " active" : ""}">
+						<div class="pp-slide" data-type="${p.type}">
+							<div class="pp-slide-pic">
+								<img src="images/pets/${p.id}.svg" alt="${p.name}的像素圖" class="pp-slide-img" />
+							</div>
+							<div class="pp-slide-text">
+								<p class="pixel-font pp-en mb-1">NO.${String(no).padStart(2, "0")} ｜ ${p.en}</p>
+								<h3 class="mb-2">${p.name}<span class="badge pp-tag ms-2">${typeLabel(p.type)}屬性</span></h3>
+								<p class="mb-3">${p.short}</p>
+								<a href="#dex" class="btn btn-pixel btn-pixel-pink">看圖鑑</a>
+							</div>
+							<ul class="pp-stats list-unstyled mb-0">${statBars(p.stats)}</ul>
+						</div>
+					</div>`
+					)
+					.join("");
+			}
+
+			function renderAdoptOptions() {
+				$("#adoptPet").innerHTML =
+					'<option value="" selected disabled>請選擇…</option>' +
+					PETS.map((p) => `<option value="${p.id}">${p.name}（${typeLabel(p.type)}）</option>`).join("");
+			}
+
+			/* ===== 4. 互動 ===== */
+			// --- 分類篩選：點頁籤時，不符合的卡片加上 d-none（Bootstrap 的隱藏 class）---
+			$("#typeTabs").addEventListener("click", (event) => {
+				const btn = event.target.closest("[data-filter]");
+				if (!btn) return;
+				const filter = btn.dataset.filter; // all / fire / water ...
+
+				$$("#typeTabs .nav-link").forEach((b) => b.classList.toggle("active", b === btn));
+				$$("#petGrid [data-type]").forEach((col) => {
+					col.classList.toggle("d-none", filter !== "all" && col.dataset.type !== filter);
 				});
 			});
-		</script>
 
-		<!-- 步驟 6：Modal 資料與填入邏輯 -->
-		<script>
-			// 寵物資料：key 對應按鈕的 data-pet
-			const pets = {
-				cat: { name: "豆豆貓", en: "MEOWBIT", type: "一般", color: "#ff3c80", stats: [60, 55, 50, 95], desc: "一天要睡十八個小時，醒來第一件事是找太陽。最愛追逐光點，被叫名字時只會甩一下尾巴。" },
-				shiba: { name: "柴柴", en: "SHIBYTE", type: "火", color: "#ff8a1f", stats: [70, 85, 55, 90], desc: "尾巴會冒出小火花，開心時整隻暖呼呼。散步時一定要走自己選的路線，誰拉都不聽。" },
-				frog: { name: "呱呱蛙", en: "FROGGLE", type: "草", color: "#3ddc84", stats: [65, 60, 70, 75], desc: "雨天最有精神，背上偶爾會長出小葉子。跳得又高又遠，是圖鑑裡的跳遠冠軍。" },
-				penguin: { name: "企企", en: "PENGUBIT", type: "水", color: "#00a6e8", stats: [80, 55, 85, 85], desc: "走路搖搖晃晃，卻是游泳高手。很怕熱，夏天會整天泡在水裡不肯出來。" },
-				bunny: { name: "棉花兔", en: "BUNNYBIT", type: "一般", color: "#ff3c80", stats: [55, 45, 50, 100], desc: "耳朵軟綿綿，害羞時會把臉埋進耳朵裡。可愛度是全圖鑑滿分，被摸摸會原地彈跳。" },
-				chick: { name: "電電雞", en: "VOLTCHICK", type: "電", color: "#fff200", stats: [50, 70, 45, 95], desc: "羽毛摩擦會產生靜電，摸牠要小心被電到。冬天是最受歡迎的天然暖暖包。" },
-			};
-			const statLabels = ["HP", "攻擊", "防禦", "可愛度"];
-			const petModal = document.getElementById("petModal");
+			// --- 寵物詳情 Modal：整頁共用一個，打開前依被點的按鈕填入資料 ---
+			const petModal = $("#petModal");
+			let currentPetId = "";
 
 			// show.bs.modal：Modal 即將顯示時觸發，event.relatedTarget 就是被點的那顆按鈕
 			petModal.addEventListener("show.bs.modal", (event) => {
-				const key = event.relatedTarget.dataset.pet;
-				const pet = pets[key];
+				currentPetId = event.relatedTarget.dataset.pet;
+				const pet = PETS.find((p) => p.id === currentPetId);
 
-				petModal.querySelector(".modal-content").style.setProperty("--c", pet.color);
-				document.getElementById("petModalTitle").textContent = pet.name;
-				document.getElementById("petModalEn").textContent = pet.en;
-				document.getElementById("petModalType").textContent = pet.type + "屬性";
-				document.getElementById("petModalDesc").textContent = pet.desc;
-
-				const img = document.getElementById("petModalImg");
-				img.src = "images/pets/" + key + ".svg";
-				img.alt = pet.name + "的像素圖";
-
-				document.getElementById("petModalStats").innerHTML = pet.stats
-					.map((v, i) => `<li><span>${statLabels[i]}</span><div class="progress pp-progress"><div class="progress-bar" role="progressbar" data-w="${v}" style="width: 0%" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"></div></div></li>`)
-					.join("");
+				$("#petModalContent").dataset.type = pet.type; // 顏色交給 CSS 的 [data-type]
+				$("#petModalTitle").textContent = pet.name;
+				$("#petModalEn").textContent = pet.en;
+				$("#petModalType").textContent = typeLabel(pet.type) + "屬性";
+				$("#petModalDesc").textContent = pet.desc;
+				$("#petModalImg").src = `images/pets/${pet.id}.svg`;
+				$("#petModalImg").alt = pet.name + "的像素圖";
+				$("#petModalStats").innerHTML = statBars(pet.stats, true);
 
 				// 等畫面畫出 0% 之後，再改成目標寬度，進度條才會「長」出來
 				requestAnimationFrame(() =>
 					requestAnimationFrame(() => {
-						petModal.querySelectorAll(".progress-bar").forEach((bar) => (bar.style.width = bar.dataset.w + "%"));
+						$$("#petModalStats .progress-bar").forEach((bar) => (bar.style.width = bar.dataset.w + "%"));
 					})
 				);
 			});
-		</script>
 
-		<!-- 視差：依捲動位置更新 --py 變數，CSS 的 translate 再用它位移 -->
-		<script>
-			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-				const heroBlocks = document.querySelectorAll(".pp-block[data-speed]");
-				const floatEls = document.querySelectorAll(".pp-float img[data-range]");
+			// --- 領養表單 ---
+			const adoptForm = $("#adoptForm");
+			const adoptPet = $("#adoptPet");
+			const adoptDate = $("#adoptDate");
+
+			// 日期最早只能選今天（用本地時間組出 YYYY-MM-DD）
+			const today = new Date();
+			adoptDate.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
+
+			adoptForm.addEventListener("submit", (event) => {
+				event.preventDefault(); // 先擋掉瀏覽器預設的送出
+				if (!adoptForm.checkValidity()) {
+					adoptForm.classList.add("was-validated"); // 顯示紅／綠驗證樣式
+					return;
+				}
+				const petName = adoptPet.options[adoptPet.selectedIndex].text;
+				$("#adoptToastBody").innerHTML = `預約成功！${$("#adoptName").value}，我們會在 ${adoptDate.value} 迎接 <strong>${petName}</strong> 回家。`;
+				bootstrap.Toast.getOrCreateInstance($("#adoptToast"), { delay: 5000 }).show();
+				adoptForm.reset();
+				adoptForm.classList.remove("was-validated");
+			});
+
+			// --- 在 Modal 裡按「預約領養」：選好寵物 → 關閉視窗 → 視窗關完再捲到表單 ---
+			// （data-bs-dismiss 的連結會被 Bootstrap 取消跳轉，所以改成按鈕＋自己處理）
+			$("#modalAdoptBtn").addEventListener("click", () => {
+				adoptPet.value = currentPetId;
+				petModal.addEventListener("hidden.bs.modal", () => $("#adopt").scrollIntoView(), { once: true });
+				bootstrap.Modal.getInstance(petModal).hide();
+			});
+
+			// --- 視差：依捲動位置更新 --py 變數，CSS 的 translate 再用它位移 ---
+			function initParallax() {
+				if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+				const heroBlocks = $$(".pp-block[data-speed]");
+				const floatEls = $$(".pp-float img[data-range]");
 				let ticking = false;
 
 				function updateParallax() {
@@ -1221,38 +1178,14 @@
 				);
 				updateParallax();
 			}
-		</script>
 
-		<!-- 步驟 8：表單驗證與送出 -->
-		<script>
-			const adoptForm = document.getElementById("adoptForm");
-			const adoptPet = document.getElementById("adoptPet");
-			const adoptDate = document.getElementById("adoptDate");
-
-			// 日期最早只能選今天（用本地時間組出 YYYY-MM-DD）
-			const now = new Date();
-			adoptDate.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-
-			adoptForm.addEventListener("submit", (event) => {
-				event.preventDefault(); // 先擋掉瀏覽器預設的送出
-				if (!adoptForm.checkValidity()) {
-					adoptForm.classList.add("was-validated"); // 顯示紅／綠驗證樣式
-					return;
-				}
-				const petName = adoptPet.options[adoptPet.selectedIndex].text;
-				const name = document.getElementById("adoptName").value;
-				document.getElementById("adoptToastBody").innerHTML = `預約成功！${name}，我們會在 ${adoptDate.value} 迎接 <strong>${petName}</strong> 回家。`;
-				bootstrap.Toast.getOrCreateInstance(document.getElementById("adoptToast"), { delay: 5000 }).show();
-				adoptForm.reset();
-				adoptForm.classList.remove("was-validated");
-			});
-
-			// 在 Modal 裡按「預約領養」，自動幫忙選好那隻寵物
-			let lastPet = "";
-			petModal.addEventListener("show.bs.modal", (e) => (lastPet = e.relatedTarget.dataset.pet));
-			document.querySelector("#petModal .modal-footer a").addEventListener("click", () => {
-				adoptPet.value = lastPet;
-			});
+			/* ===== 5. 初始化 ===== */
+			renderHeroPets();
+			renderTabs();
+			renderCards();
+			renderCarousel();
+			renderAdoptOptions();
+			initParallax();
 		</script>
 	</body>
 </html>
