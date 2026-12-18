@@ -640,6 +640,44 @@
 				border-radius: 0;
 				opacity: 1;
 			}
+
+			/* ===== 步驟 10：Footer 與全站細節 ===== */
+			html {
+				scroll-behavior: smooth;
+			}
+			section,
+			header {
+				scroll-margin-top: 4.5rem; /* 避開固定在頂端的 Navbar */
+			}
+			.pp-footer {
+				position: relative;
+				z-index: 1;
+				background: var(--pp-purple);
+				color: #fff;
+				padding: 3rem 0 1.5rem;
+			}
+			.pp-footer-brand {
+				font-size: 1.1rem;
+				color: var(--pp-yellow);
+			}
+			.pp-footer a:not(.btn) {
+				color: #fff;
+				text-decoration: none;
+				line-height: 2;
+			}
+			.pp-footer a:not(.btn):hover {
+				color: var(--pp-yellow);
+			}
+			.pp-footer-line {
+				border-top: 4px solid var(--pp-yellow);
+				opacity: 1;
+				margin: 2rem 0 1rem;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -1029,6 +1067,34 @@
 				</form>
 			</div>
 		</section>
+
+		<!-- 步驟 10：Footer -->
+		<div class="pp-checker-bp"></div>
+		<footer class="pp-footer">
+			<div class="container pp-dex-container">
+				<div class="row g-4 align-items-start">
+					<div class="col-md-4">
+						<p class="pixel-font pp-footer-brand mb-2">PIXEL PET</p>
+						<p class="mb-0">收集每一隻像素寵物，帶一隻回家吧！</p>
+					</div>
+					<div class="col-6 col-md-4">
+						<p class="pixel-font pp-en mb-2 text-white">MENU</p>
+						<ul class="list-unstyled mb-0">
+							<li><a href="#hero">首頁</a></li>
+							<li><a href="#dex">寵物圖鑑</a></li>
+							<li><a href="#faq">養成小百科</a></li>
+							<li><a href="#adopt">領養預約</a></li>
+						</ul>
+					</div>
+					<div class="col-6 col-md-4 text-md-end">
+						<p class="pp-blink mb-3">&#9654; CONTINUE?</p>
+						<a href="#hero" class="btn btn-pixel btn-pixel-yellow">&#9650; 回到頂端</a>
+					</div>
+				</div>
+				<hr class="pp-footer-line" />
+				<p class="text-center small mb-0">&copy; 2026 PIXEL PET ｜ Bootstrap 5 練習作品</p>
+			</div>
+		</footer>
 
 		<!-- 步驟 6：寵物詳情 Modal（整頁共用一個，內容由 JS 填入） -->
 		<div class="modal fade" id="petModal" tabindex="-1" aria-labelledby="petModalTitle" aria-hidden="true">
