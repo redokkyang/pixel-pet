@@ -40,7 +40,7 @@
 |---|---|---|---|
 | 0 | 骨架（CDN、字體、CSS 變數、`.pixel-box`） | `<head>` 設定、`:root` 變數 | 完成 |
 | 1 | Navbar | `navbar-expand-lg`、`collapse` | 完成 |
-| 2 | Hero | 排版、`btn`、間距工具 class | 待做 |
+| 2 | Hero | 排版、`btn`、間距工具 class | 完成 |
 | 3 | Grid + Card | `row` / `col-*` 響應式 | 待做 |
 | 4 | Nav tabs | 分類切換（屬性：火、水、草…） | 待做 |
 | 5 | Carousel | 輪播、指示點、控制鍵 | 待做 |
