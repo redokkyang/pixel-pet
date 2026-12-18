@@ -17,11 +17,18 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
 			rel="stylesheet"
 		/>
 
 		<style>
+			/* 像素中文字體：Cubic 11（俐方體 11 號，OFL 開源授權） */
+			@font-face {
+				font-family: "Cubic 11";
+				src: url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2") format("woff2");
+				font-display: swap;
+			}
+
 			/* ===== 全站設計變數（配色參考：藍紫粉黃 + 棋盤格）===== */
 			:root {
 				--pp-blue: #00a6e8;
@@ -30,13 +37,15 @@
 				--pp-yellow: #fff200;
 				--pp-ink: #1a1033; /* 深色文字與邊框 */
 				--pp-bg: #ffffff;
-				--pp-font-pixel: "Press Start 2P", monospace;
+				--pp-font-pixel: "Press Start 2P", "Cubic 11", monospace;
 			}
 
 			body {
 				background: var(--pp-bg);
 				color: var(--pp-ink);
-				font-family: "Noto Sans TC", sans-serif;
+				font-family: "Cubic 11", sans-serif;
+				font-size: 1.05rem;
+				font-synthesis: none; /* 像素字體沒有粗體，避免瀏覽器硬加粗變模糊 */
 			}
 
 			.pixel-font {
@@ -61,7 +70,7 @@
 			/* ===== 像素按鈕 ===== */
 			.btn-pixel {
 				font-family: var(--pp-font-pixel);
-				font-size: 0.7rem;
+				font-size: 0.9rem;
 				border-radius: 0;
 				border: 4px solid var(--pp-ink);
 				box-shadow: 4px 4px 0 var(--pp-ink);
@@ -248,7 +257,7 @@
 			}
 			.pp-tabs .nav-link {
 				font-family: var(--pp-font-pixel);
-				font-size: 0.7rem;
+				font-size: 0.9rem;
 				color: var(--pp-ink);
 				background: #fff;
 				border: 4px solid var(--pp-ink);
@@ -304,6 +313,23 @@
 				.pp-hero-pets img {
 					animation: none;
 				}
+			}
+
+			/* ===== Hero 按鈕放大 ===== */
+			.pp-hero .btn-pixel {
+				font-size: 1.3rem;
+				min-width: 15rem;
+				padding: 1.1rem 2.4rem;
+				border-width: 5px;
+				box-shadow: 7px 7px 0 var(--pp-ink);
+			}
+			.pp-hero .btn-pixel:hover {
+				transform: translate(-2px, -2px);
+				box-shadow: 9px 9px 0 var(--pp-ink);
+			}
+			.pp-hero .btn-pixel:active {
+				transform: translate(7px, 7px);
+				box-shadow: none;
 			}
 		</style>
 	</head>
