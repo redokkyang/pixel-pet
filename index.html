@@ -544,17 +544,53 @@
 			.pp-accordion .accordion-body {
 				background: #fff;
 			}
+
+			/* ===== 視差（Parallax） ===== */
+			.pp-hero {
+				overflow: hidden;
+			}
+			.pp-hero .container {
+				position: relative;
+				z-index: 1; /* 文字在色塊上面 */
+			}
+			.pp-hero-bg {
+				position: absolute;
+				inset: 0;
+				z-index: 0;
+				pointer-events: none;
+			}
+			.pp-block {
+				position: absolute;
+			}
+			/* translate 與 transform 互相獨立，所以不會干擾跳跳動畫／漂浮動畫 */
+			.pp-block,
+			.pp-float img {
+				translate: 0 var(--py, 0px);
+				will-change: translate;
+			}
+			.pp-b1 { left: 6%; top: 10%; width: 64px; height: 64px; background: var(--pp-pink); }
+			.pp-b2 { left: 84%; top: 14%; width: 96px; height: 96px; background: var(--pp-purple); }
+			.pp-b3 { left: 16%; top: 68%; width: 48px; height: 48px; background: var(--pp-yellow); }
+			.pp-b4 { left: 76%; top: 60%; width: 96px; height: 96px; background: repeating-conic-gradient(var(--pp-pink) 0 25%, var(--pp-yellow) 0 50%) 0 0 / 32px 32px; }
+			.pp-b5 { left: 42%; top: 6%; width: 32px; height: 32px; background: #fff; }
+			.pp-b6 { left: 3%; top: 42%; width: 64px; height: 64px; background: repeating-conic-gradient(var(--pp-purple) 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
+			@media (max-width: 767px) {
+				.pp-b4,
+				.pp-b6 {
+					display: none;
+				}
+			}
 		</style>
 	</head>
 	<body>
 		<!-- 全站漂浮裝飾（固定在畫面上、不擋操作） -->
 		<div class="pp-float" aria-hidden="true">
-			<img src="images/deco/star.svg" alt="" style="left: 14%; top: 32%; --s: 36px; --dur: 10s; --delay: 0s; --dx: 90px; --dy: -60px" />
-			<img src="images/deco/heart.svg" alt="" style="left: 34%; top: 68%; --s: 32px; --dur: 12s; --delay: 2s; --dx: -80px; --dy: -70px" />
-			<img src="images/deco/sparkle.svg" alt="" style="left: 58%; top: 22%; --s: 40px; --dur: 9s; --delay: 1s; --dx: 70px; --dy: 60px" />
-			<img src="images/deco/gem.svg" alt="" style="left: 78%; top: 58%; --s: 32px; --dur: 11s; --delay: 3s; --dx: -90px; --dy: -50px" />
-			<img src="images/deco/coin.svg" alt="" class="d-none d-md-block" style="left: 90%; top: 30%; --s: 32px; --dur: 10s; --delay: 1.5s; --dx: -60px; --dy: 80px" />
-			<img src="images/deco/heart.svg" alt="" class="d-none d-md-block" style="left: 50%; top: 50%; --s: 28px; --dur: 13s; --delay: 4s; --dx: 80px; --dy: -80px" />
+			<img data-range="300" src="images/deco/star.svg" alt="" style="left: 14%; top: 32%; --s: 36px; --dur: 10s; --delay: 0s; --dx: 90px; --dy: -60px" />
+			<img data-range="-400" src="images/deco/heart.svg" alt="" style="left: 34%; top: 68%; --s: 32px; --dur: 12s; --delay: 2s; --dx: -80px; --dy: -70px" />
+			<img data-range="500" src="images/deco/sparkle.svg" alt="" style="left: 58%; top: 22%; --s: 40px; --dur: 9s; --delay: 1s; --dx: 70px; --dy: 60px" />
+			<img data-range="-300" src="images/deco/gem.svg" alt="" style="left: 78%; top: 58%; --s: 32px; --dur: 11s; --delay: 3s; --dx: -90px; --dy: -50px" />
+			<img data-range="350" src="images/deco/coin.svg" alt="" class="d-none d-md-block" style="left: 90%; top: 30%; --s: 32px; --dur: 10s; --delay: 1.5s; --dx: -60px; --dy: 80px" />
+			<img data-range="-250" src="images/deco/heart.svg" alt="" class="d-none d-md-block" style="left: 50%; top: 50%; --s: 28px; --dur: 13s; --delay: 4s; --dx: 80px; --dy: -80px" />
 		</div>
 
 		<!-- 步驟 1：Navbar -->
@@ -593,6 +629,15 @@
 
 		<!-- 步驟 2：Hero -->
 		<header class="pp-hero" id="hero">
+			<!-- 視差背景色塊：data-speed 越大，跟著捲動往下移得越多 -->
+			<div class="pp-hero-bg" aria-hidden="true">
+				<span class="pp-block pp-b1" data-speed="0.25"></span>
+				<span class="pp-block pp-b2" data-speed="0.4"></span>
+				<span class="pp-block pp-b3" data-speed="0.3"></span>
+				<span class="pp-block pp-b4" data-speed="0.2"></span>
+				<span class="pp-block pp-b5" data-speed="0.5"></span>
+				<span class="pp-block pp-b6" data-speed="0.35"></span>
+			</div>
 			<div class="container">
 				<p class="pp-blink mb-4">&#9654; PRESS START</p>
 				<h1 class="pixel-font">PIXEL PET</h1>
@@ -952,6 +997,38 @@
 					.map((v, i) => `<li><span>${statLabels[i]}</span><div class="pp-bar"><i style="width: ${v}%"></i></div></li>`)
 					.join("");
 			});
+		</script>
+
+		<!-- 視差：依捲動位置更新 --py 變數，CSS 的 translate 再用它位移 -->
+		<script>
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				const heroBlocks = document.querySelectorAll(".pp-block[data-speed]");
+				const floatEls = document.querySelectorAll(".pp-float img[data-range]");
+				let ticking = false;
+
+				function updateParallax() {
+					const y = window.scrollY;
+					// Hero 色塊：捲多少就乘上自己的速度
+					heroBlocks.forEach((el) => el.style.setProperty("--py", y * el.dataset.speed + "px"));
+					// 漂浮裝飾：用「整頁捲動進度 0~1」換算成位移，才不會飄出畫面
+					const max = document.documentElement.scrollHeight - window.innerHeight;
+					const progress = max > 0 ? y / max : 0;
+					floatEls.forEach((el) => el.style.setProperty("--py", (progress - 0.5) * el.dataset.range + "px"));
+					ticking = false;
+				}
+
+				window.addEventListener(
+					"scroll",
+					() => {
+						if (!ticking) {
+							requestAnimationFrame(updateParallax); // 每個畫面只更新一次，避免卡頓
+							ticking = true;
+						}
+					},
+					{ passive: true }
+				);
+				updateParallax();
+			}
 		</script>
 	</body>
 </html>
