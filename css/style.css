@@ -1,0 +1,643 @@
+/* 像素中文字體：Cubic 11（俐方體 11 號，OFL 開源授權） */
+@font-face {
+	font-family: "Cubic 11";
+	src: url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2") format("woff2");
+	font-display: swap;
+}
+
+/* ===== 全站設計變數（配色參考：藍紫粉黃 + 棋盤格）===== */
+:root {
+	--pp-blue: #00a6e8;
+	--pp-purple: #9303f2;
+	--pp-pink: #ff3c80;
+	--pp-yellow: #fff200;
+	--pp-orange: #ff8a1f;
+	--pp-green: #3ddc84;
+	--pp-ink: #1a1033; /* 深色文字與邊框 */
+	--pp-font-pixel: "Press Start 2P", "Cubic 11", monospace;
+}
+
+/* ===== 基礎 ===== */
+html {
+	scroll-behavior: smooth;
+}
+section,
+header {
+	scroll-margin-top: 4.5rem; /* 避開固定在頂端的 Navbar */
+}
+body {
+	background: #fffbcc;
+	color: var(--pp-ink);
+	font-family: "Cubic 11", sans-serif;
+	font-size: 1.05rem;
+	font-synthesis: none; /* 像素字體沒有粗體，避免瀏覽器硬加粗變模糊 */
+}
+.pixel-font {
+	font-family: var(--pp-font-pixel);
+	line-height: 1.6;
+}
+/* 窄版置中容器：圖鑑、表單、Footer 等區塊共用 */
+.pp-narrow {
+	max-width: 960px;
+}
+.pp-section-title {
+	font-size: clamp(1.1rem, 3vw, 1.6rem);
+	color: var(--pp-ink);
+	display: inline-block;
+	border-bottom: 8px solid var(--pp-yellow);
+}
+#dex .pp-section-title {
+	border-bottom-color: var(--pp-pink);
+}
+.pp-en {
+	font-size: 0.6rem;
+	color: var(--pp-purple);
+}
+
+/* ===== 棋盤格裝飾：呼應配色參考的格紋 ===== */
+.pp-checker {
+	height: 32px;
+	background: repeating-conic-gradient(var(--pp-pink) 0 25%, var(--pp-yellow) 0 50%) 0 0 / 32px 32px;
+}
+.pp-checker-bp {
+	height: 32px;
+	background: repeating-conic-gradient(var(--pp-blue) 0 25%, var(--pp-purple) 0 50%) 0 0 / 32px 32px;
+}
+
+/* ===== 像素元件：邊框盒、按鈕、屬性標籤、進度條 ===== */
+.pixel-box {
+	background: #fff;
+	border: 4px solid var(--pp-ink);
+	box-shadow: 6px 6px 0 var(--pp-purple);
+	border-radius: 0;
+}
+.btn-pixel {
+	font-family: var(--pp-font-pixel);
+	font-size: 0.9rem;
+	border-radius: 0;
+	border: 4px solid var(--pp-ink);
+	box-shadow: 4px 4px 0 var(--pp-ink);
+	padding: 0.8rem 1.2rem;
+}
+.btn-pixel:active {
+	transform: translate(4px, 4px);
+	box-shadow: none;
+}
+.btn-pixel-pink {
+	background: var(--pp-pink);
+	color: #fff;
+}
+.btn-pixel-blue {
+	background: var(--pp-blue);
+	color: #fff;
+}
+.btn-pixel-pink:hover,
+.btn-pixel-blue:hover {
+	color: var(--pp-yellow);
+}
+.btn-pixel-yellow {
+	background: var(--pp-yellow);
+	color: var(--pp-ink);
+}
+.btn-pixel-yellow:hover {
+	color: var(--pp-purple);
+}
+.badge.pp-tag {
+	margin-bottom: 0.25rem;
+	padding: 0.3em 0.6em;
+	font-size: 0.85rem;
+	font-weight: 400;
+	color: var(--pp-ink);
+	background: var(--c);
+	border: 2px solid var(--pp-ink);
+	border-radius: 0;
+}
+.pp-progress {
+	flex: 1;
+	height: 1.1rem;
+	border: 3px solid var(--pp-ink);
+	border-radius: 0;
+	background: #fff;
+}
+.pp-progress .progress-bar {
+	background-color: transparent;
+	/* 用重複漸層切成一格一格，保留像素感 */
+	background-image: repeating-linear-gradient(90deg, var(--pp-ink) 0 8px, transparent 8px 10px);
+	transition: width 0.8s steps(8);
+}
+/* 能力值列表（輪播與 Modal 共用） */
+.pp-stats {
+	width: 100%;
+	max-width: 18rem;
+	text-align: left;
+}
+.pp-stats li {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.75rem;
+}
+.pp-stats span {
+	width: 3.5rem;
+	flex-shrink: 0;
+}
+
+/* ===== Navbar ===== */
+.pp-navbar {
+	background: var(--pp-purple);
+	border-bottom: 4px solid var(--pp-yellow);
+}
+.pp-navbar .navbar-brand {
+	font-family: var(--pp-font-pixel);
+	font-size: 1rem;
+	color: var(--pp-yellow);
+}
+.pp-navbar .nav-link {
+	color: #fff;
+	font-weight: 700;
+}
+.pp-navbar .nav-link:hover,
+.pp-navbar .nav-link.active {
+	color: var(--pp-yellow);
+}
+.pp-navbar .navbar-toggler {
+	border: 3px solid var(--pp-yellow);
+	border-radius: 0;
+}
+.pp-navbar .navbar-toggler:focus {
+	box-shadow: 0 0 0 0.2rem rgba(255, 242, 0, 0.4);
+}
+
+/* ===== Hero ===== */
+.pp-hero {
+	padding: 4rem 0 3.5rem;
+	text-align: center;
+	background: var(--pp-blue);
+	color: #fff;
+	overflow: hidden; /* 視差色塊不要超出 Hero */
+}
+.pp-hero h1 {
+	font-size: clamp(1.8rem, 6vw, 3.5rem);
+	color: var(--pp-yellow);
+	text-shadow: 4px 4px 0 var(--pp-purple);
+}
+.pp-hero .lead {
+	max-width: 36rem;
+	margin: 1.5rem auto 2rem;
+}
+.pp-hero .container {
+	position: relative;
+	z-index: 1; /* 文字在色塊上面 */
+}
+.pp-hero .btn-pixel {
+	font-size: 1.3rem;
+	min-width: 15rem;
+	padding: 1.1rem 2.4rem;
+	border-width: 5px;
+	box-shadow: 7px 7px 0 var(--pp-ink);
+}
+.pp-hero .btn-pixel:hover {
+	transform: translate(-2px, -2px);
+	box-shadow: 9px 9px 0 var(--pp-ink);
+}
+.pp-hero .btn-pixel:active {
+	transform: translate(7px, 7px);
+	box-shadow: none;
+}
+.pp-blink {
+	font-family: var(--pp-font-pixel);
+	font-size: 0.75rem;
+	color: #fff;
+	animation: pp-blink 1s steps(2, start) infinite;
+}
+@keyframes pp-blink {
+	to {
+		visibility: hidden;
+	}
+}
+
+/* Hero 跳跳小動物 */
+.pp-hero-pets {
+	display: flex;
+	justify-content: center;
+	align-items: flex-end;
+	gap: clamp(0.5rem, 2vw, 1.5rem);
+	margin-top: 3rem;
+	padding-top: 2rem; /* 留出跳起來的空間 */
+}
+.pp-hero-pets img {
+	width: clamp(42px, 10vw, 80px);
+	image-rendering: pixelated;
+	animation: pp-jump 1.2s infinite;
+}
+/* 每隻錯開起跳時間，看起來像一起蹦蹦跳 */
+.pp-hero-pets img:nth-child(2) { animation-delay: 0.2s; }
+.pp-hero-pets img:nth-child(3) { animation-delay: 0.4s; }
+.pp-hero-pets img:nth-child(4) { animation-delay: 0.6s; }
+.pp-hero-pets img:nth-child(5) { animation-delay: 0.8s; }
+.pp-hero-pets img:nth-child(6) { animation-delay: 1s; }
+/* steps() 讓移動一格一格的，保留像素感 */
+@keyframes pp-jump {
+	0%,
+	100% {
+		transform: translateY(0);
+		animation-timing-function: steps(5);
+	}
+	40% {
+		transform: translateY(-30px);
+		animation-timing-function: steps(5);
+	}
+	60% {
+		transform: translateY(0);
+	}
+}
+
+/* ===== 視差背景色塊 ===== */
+.pp-hero-bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+.pp-block {
+	position: absolute;
+}
+/* translate 與 transform 互相獨立，所以不會干擾跳跳動畫／漂浮動畫 */
+.pp-block,
+.pp-float img {
+	translate: 0 var(--py, 0px);
+	will-change: translate;
+}
+.pp-b1 { left: 6%; top: 10%; width: 64px; height: 64px; background: var(--pp-pink); }
+.pp-b2 { left: 84%; top: 14%; width: 96px; height: 96px; background: var(--pp-purple); }
+.pp-b3 { left: 16%; top: 68%; width: 48px; height: 48px; background: var(--pp-yellow); }
+.pp-b4 { left: 76%; top: 60%; width: 96px; height: 96px; background: repeating-conic-gradient(var(--pp-pink) 0 25%, var(--pp-yellow) 0 50%) 0 0 / 32px 32px; }
+.pp-b5 { left: 42%; top: 6%; width: 32px; height: 32px; background: #fff; }
+.pp-b6 { left: 3%; top: 42%; width: 64px; height: 64px; background: repeating-conic-gradient(var(--pp-purple) 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
+
+/* ===== 全站漂浮裝飾 ===== */
+.pp-float {
+	position: fixed;
+	inset: 0;
+	z-index: 0; /* 放在所有內容後面，不會擋到文字 */
+	overflow: hidden;
+	pointer-events: none; /* 不會擋到點擊 */
+}
+/* 內容區塊要有 position 才能疊在漂浮層上面 */
+.pp-hero,
+.pp-checker,
+.pp-checker-bp,
+section {
+	position: relative;
+	z-index: 1;
+}
+.pp-float img {
+	position: absolute;
+	width: var(--s, 32px);
+	image-rendering: pixelated;
+	animation: pp-float var(--dur, 6s) steps(8) var(--delay, 0s) infinite alternate;
+}
+@keyframes pp-float {
+	from {
+		transform: translate(0, 0);
+	}
+	to {
+		transform: translate(var(--dx, 12px), var(--dy, -24px));
+	}
+}
+
+/* ===== 精選輪播 ===== */
+.pp-carousel {
+	border-top: 4px solid var(--pp-ink);
+	border-bottom: 4px solid var(--pp-ink);
+}
+.pp-slide {
+	position: relative;
+	display: grid;
+	gap: 1.5rem;
+	justify-items: center;
+	align-items: center;
+	min-height: 24rem;
+	padding: 2.5rem 4rem 4rem;
+	text-align: center;
+	/* 像素格底：半透明白格疊在各張的底色上 */
+	background-color: var(--c); /* 顏色來自 data-type */
+	background-image: repeating-conic-gradient(rgba(255, 255, 255, 0.3) 0 25%, transparent 0 50%);
+	background-size: 48px 48px;
+}
+/* 角落像素色塊（呼應配色參考圖） */
+.pp-slide::before,
+.pp-slide::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+}
+.pp-slide::before {
+	left: 0;
+	top: 0;
+	width: 48px;
+	height: 48px;
+	background: var(--pp-ink);
+}
+.pp-slide::after {
+	right: 0;
+	bottom: 0;
+	width: 96px;
+	height: 48px;
+	background: repeating-conic-gradient(var(--pp-ink) 0 25%, #fff 0 50%) 0 0 / 24px 24px;
+}
+.pp-slide-img {
+	width: 11rem;
+	image-rendering: pixelated;
+}
+.pp-slide-text .pp-en {
+	color: var(--pp-ink);
+}
+.pp-slide .pp-tag {
+	--c: #fff; /* 輪播裡的屬性標籤用白底 */
+}
+/* 桌機：資訊平均分成三欄（圖｜介紹｜能力值） */
+@media (min-width: 992px) {
+	.pp-slide {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+		min-height: 22rem;
+		padding-inline: max(5rem, calc((100% - 1000px) / 2));
+		text-align: left;
+	}
+	.pp-slide-img {
+		width: 14rem;
+	}
+	.pp-slide-text {
+		justify-self: start;
+	}
+	.pp-slide .pp-stats {
+		justify-self: end;
+	}
+}
+/* 箭頭改成深色方塊，黃色底也看得清楚 */
+.pp-carousel .carousel-control-prev-icon,
+.pp-carousel .carousel-control-next-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	background-color: var(--pp-ink);
+	background-size: 50%;
+	border: 3px solid #fff;
+}
+.pp-carousel .carousel-control-prev,
+.pp-carousel .carousel-control-next {
+	width: 4rem;
+	opacity: 1;
+}
+/* 指示點改成深色小方塊 */
+.pp-carousel .carousel-indicators [data-bs-target] {
+	width: 1.5rem;
+	height: 0.6rem;
+	background-color: var(--pp-ink);
+	border: 0;
+}
+
+/* ===== 圖鑑：各屬性專屬顏色、分類頁籤、寵物卡片 ===== */
+[data-type="normal"] {
+	--c: var(--pp-pink);
+	--c-light: #ffd3e2;
+}
+[data-type="fire"] {
+	--c: var(--pp-orange);
+	--c-light: #ffe0c2;
+}
+[data-type="grass"] {
+	--c: var(--pp-green);
+	--c-light: #c9f5dc;
+}
+[data-type="water"] {
+	--c: var(--pp-blue);
+	--c-light: #c4ecfb;
+}
+[data-type="electric"] {
+	--c: var(--pp-yellow);
+	--c-light: #fff8a0;
+}
+.pp-tabs {
+	gap: 0.75rem;
+}
+.pp-tabs .nav-link {
+	font-family: var(--pp-font-pixel);
+	font-size: 0.9rem;
+	color: var(--pp-ink);
+	background: #fff;
+	border: 4px solid var(--pp-ink);
+	border-radius: 0;
+	box-shadow: 4px 4px 0 var(--pp-ink);
+}
+.pp-tabs .nav-link:hover {
+	background: var(--pp-yellow);
+}
+.pp-tabs .nav-link.active {
+	background: var(--pp-purple);
+	color: var(--pp-yellow);
+	transform: translate(4px, 4px);
+	box-shadow: none;
+}
+.pp-card {
+	border: 4px solid var(--pp-ink);
+	border-radius: 0;
+	box-shadow: 5px 5px 0 var(--c, var(--pp-pink));
+	transition: transform 0.15s steps(2);
+}
+.pp-card:hover {
+	transform: translate(-3px, -3px);
+	box-shadow: 8px 8px 0 var(--c, var(--pp-pink));
+}
+.pp-pet-img {
+	padding: 1rem;
+	border-radius: 0;
+	border-bottom: 4px solid var(--pp-ink);
+	image-rendering: pixelated;
+	background: repeating-conic-gradient(var(--c-light) 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+
+/* ===== Modal ===== */
+.pp-modal {
+	border: 4px solid var(--pp-ink);
+	border-radius: 0;
+	box-shadow: 8px 8px 0 var(--c, var(--pp-pink));
+}
+.pp-modal .modal-header {
+	background: var(--c, var(--pp-pink));
+	border-bottom: 4px solid var(--pp-ink);
+	border-radius: 0;
+}
+.pp-modal .modal-title {
+	font-size: 1.4rem;
+}
+.pp-modal .btn-close {
+	opacity: 1;
+	background-color: #fff;
+	border: 3px solid var(--pp-ink);
+	border-radius: 0;
+}
+.pp-modal .modal-footer {
+	border-top: 4px solid var(--pp-ink);
+	gap: 0.5rem;
+}
+.pp-modal-img {
+	width: 100%;
+	max-width: 12rem;
+	padding: 1rem;
+	border: 4px solid var(--pp-ink);
+	image-rendering: pixelated;
+	background: repeating-conic-gradient(rgba(0, 0, 0, 0.08) 0 25%, #fff 0 50%) 0 0 / 24px 24px;
+}
+
+/* ===== Accordion ===== */
+.pp-accordion .accordion-item {
+	border: 4px solid var(--pp-ink);
+	border-radius: 0;
+	margin-bottom: 1.25rem;
+	box-shadow: 5px 5px 0 var(--c, var(--pp-pink));
+}
+.pp-accordion .accordion-item:nth-child(1) { --c: var(--pp-pink); }
+.pp-accordion .accordion-item:nth-child(2) { --c: var(--pp-blue); }
+.pp-accordion .accordion-item:nth-child(3) { --c: var(--pp-purple); }
+.pp-accordion .accordion-item:nth-child(4) { --c: var(--pp-orange); }
+.pp-accordion .accordion-item:nth-child(5) { --c: var(--pp-green); }
+.pp-accordion .accordion-button {
+	font-size: 1.1rem;
+	color: var(--pp-ink);
+	background: #fff;
+	border-radius: 0;
+}
+.pp-accordion .accordion-button:not(.collapsed) {
+	color: var(--pp-ink);
+	background: var(--pp-yellow);
+	box-shadow: none;
+	border-bottom: 4px solid var(--pp-ink);
+}
+.pp-accordion .accordion-button:focus {
+	box-shadow: none;
+}
+.pp-accordion .accordion-body {
+	background: #fff;
+}
+
+/* ===== 表單 ===== */
+.pp-form .form-label {
+	font-weight: 400;
+}
+.pp-form .form-control,
+.pp-form .form-select {
+	border: 3px solid var(--pp-ink);
+	border-radius: 0;
+}
+.pp-form .form-control:focus,
+.pp-form .form-select:focus {
+	border-color: var(--pp-ink);
+	box-shadow: 4px 4px 0 var(--pp-yellow);
+}
+.pp-form .form-check-input {
+	border: 3px solid var(--pp-ink);
+	width: 1.3em;
+	height: 1.3em;
+}
+.pp-form .form-check-input[type="checkbox"] {
+	border-radius: 0;
+}
+.pp-form .form-check-input:checked {
+	background-color: var(--pp-purple);
+	border-color: var(--pp-ink);
+}
+.pp-form .form-check-input:focus {
+	box-shadow: 0 0 0 0.2rem rgba(255, 242, 0, 0.7);
+}
+
+/* ===== Toast ===== */
+.pp-toast {
+	border: 4px solid var(--pp-ink);
+	border-radius: 0;
+	box-shadow: 5px 5px 0 var(--pp-pink);
+	background: #fff;
+	color: var(--pp-ink);
+}
+.pp-toast .toast-header {
+	background: var(--pp-yellow);
+	color: var(--pp-ink);
+	border-bottom: 4px solid var(--pp-ink);
+	border-radius: 0;
+}
+.pp-toast .btn-close {
+	background-color: #fff;
+	border: 2px solid var(--pp-ink);
+	border-radius: 0;
+	opacity: 1;
+}
+
+/* ===== Footer ===== */
+.pp-footer {
+	position: relative;
+	z-index: 1;
+	background: var(--pp-purple);
+	color: #fff;
+	padding: 3rem 0 1.5rem;
+}
+.pp-footer-brand {
+	font-size: 1.1rem;
+	color: var(--pp-yellow);
+}
+.pp-footer a:not(.btn) {
+	color: #fff;
+	text-decoration: none;
+	line-height: 2;
+}
+.pp-footer a:not(.btn):hover {
+	color: var(--pp-yellow);
+}
+.pp-footer-line {
+	border-top: 4px solid var(--pp-yellow);
+	opacity: 1;
+	margin: 2rem 0 1rem;
+}
+
+/* ===== 手機版細節（要放在最後，才能蓋過上面的基本樣式）===== */
+@media (max-width: 991px) {
+	/* 輪播箭頭移到底部兩側，不壓到文字 */
+	.pp-carousel .carousel-control-prev,
+	.pp-carousel .carousel-control-next {
+		align-items: flex-end;
+		padding-bottom: 0.6rem;
+		width: 3.5rem;
+	}
+	.pp-slide {
+		padding-inline: 1.5rem;
+	}
+}
+@media (max-width: 767px) {
+	.pp-b4,
+	.pp-b5,
+	.pp-b6 {
+		display: none;
+	}
+}
+@media (max-width: 575px) {
+	/* 分類頁籤縮小，六個按鈕排成一行 */
+	.pp-tabs {
+		gap: 0.4rem;
+	}
+	.pp-tabs .nav-link {
+		font-size: 0.8rem;
+		padding: 0.4rem 0.6rem;
+		border-width: 3px;
+		box-shadow: 3px 3px 0 var(--pp-ink);
+	}
+}
+
+/* ===== 減少動態效果：關閉所有動畫 ===== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.pp-hero-pets img,
+	.pp-float img {
+		animation: none;
+	}
+}

@@ -83,7 +83,15 @@
 
 ## 8. 程式碼結構（重構後）
 
-- `<style>`：依區塊分段（變數、基礎、像素元件、各區塊樣式、手機版、減少動態），顏色集中在 `:root`
-- 寵物資料只寫在 `<script>` 最上面的 `PETS`（與 `TYPES`），卡片、輪播、下拉選單、Modal、Hero 小動物都由它產生
+```
+index.html        頁面結構（HTML）
+css/style.css     全站樣式，依區塊分段，顏色集中在 :root
+js/main.js        資料（PETS / TYPES）、畫面產生、互動、視差
+images/pets/      寵物像素圖（檔名 = PETS 的 id）
+images/deco/      漂浮裝飾小圖
+```
+
+- 寵物資料只寫在 `js/main.js` 最上面的 `PETS`，卡片、輪播、下拉選單、Modal、Hero 小動物都由它產生
 - 新增一隻寵物：在 `PETS` 加一筆資料，並放一張 `images/pets/{id}.svg`
 - 屬性顏色由 CSS 的 `[data-type="..."]` 決定，JS 只負責設定 `data-type`
+- `index.html` 要先載入 Bootstrap 的 JS，再載入 `js/main.js`
