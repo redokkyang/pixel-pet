@@ -52,13 +52,73 @@
 				box-shadow: 6px 6px 0 var(--pp-pink);
 				border-radius: 0;
 			}
+
+			/* ===== 步驟 1：Navbar ===== */
+			.pp-navbar {
+				background: var(--pp-panel);
+				border-bottom: 4px solid var(--pp-cyan);
+			}
+			.pp-navbar .navbar-brand {
+				font-family: var(--pp-font-pixel);
+				font-size: 1rem;
+				color: var(--pp-yellow);
+			}
+			.pp-navbar .nav-link {
+				color: var(--pp-text);
+				font-weight: 700;
+			}
+			.pp-navbar .nav-link:hover,
+			.pp-navbar .nav-link.active {
+				color: var(--pp-pink);
+			}
+			.pp-navbar .navbar-toggler {
+				border: 3px solid var(--pp-cyan);
+				border-radius: 0;
+			}
+			.pp-navbar .navbar-toggler:focus {
+				box-shadow: 0 0 0 0.2rem rgba(53, 242, 230, 0.4);
+			}
 		</style>
 	</head>
 	<body>
+		<!-- 步驟 1：Navbar -->
+		<nav class="navbar navbar-expand-lg navbar-dark sticky-top pp-navbar">
+			<div class="container">
+				<a class="navbar-brand" href="#">PIXEL PET</a>
+				<button
+					class="navbar-toggler"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#mainNav"
+					aria-controls="mainNav"
+					aria-expanded="false"
+					aria-label="切換選單"
+				>
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="mainNav">
+					<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+						<li class="nav-item">
+							<a class="nav-link active" aria-current="page" href="#">首頁</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#dex">寵物圖鑑</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#faq">養成小百科</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#adopt">領養預約</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+
 		<!-- 暫時的測試區塊：確認字體、顏色、像素邊框都有生效，之後會被 Navbar / Hero 取代 -->
 		<main class="container py-5">
 			<h1 class="pixel-font text-center mb-4" style="color: var(--pp-yellow)">PIXEL PET</h1>
-			<p class="text-center">像素寵物圖鑑 — 步驟 0：骨架完成</p>
+			<p class="text-center">像素寵物圖鑑 — 步驟 1：Navbar 完成</p>
 			<div class="pixel-box p-4 mx-auto" style="max-width: 420px">
 				<p class="mb-0">這是 <code>.pixel-box</code> 測試盒。</p>
 			</div>
