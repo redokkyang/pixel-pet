@@ -264,6 +264,47 @@
 				transform: translate(4px, 4px);
 				box-shadow: none;
 			}
+
+			/* ===== Hero 跳跳小動物 ===== */
+			.pp-hero-pets {
+				display: flex;
+				justify-content: center;
+				align-items: flex-end;
+				gap: clamp(0.5rem, 2vw, 1.5rem);
+				margin-top: 3rem;
+				padding-top: 2rem; /* 留出跳起來的空間 */
+			}
+			.pp-hero-pets img {
+				width: clamp(42px, 10vw, 80px);
+				image-rendering: pixelated;
+				animation: pp-jump 1.2s infinite;
+			}
+			/* 每隻錯開起跳時間，看起來像一起蹦蹦跳 */
+			.pp-hero-pets img:nth-child(2) { animation-delay: 0.2s; }
+			.pp-hero-pets img:nth-child(3) { animation-delay: 0.4s; }
+			.pp-hero-pets img:nth-child(4) { animation-delay: 0.6s; }
+			.pp-hero-pets img:nth-child(5) { animation-delay: 0.8s; }
+			.pp-hero-pets img:nth-child(6) { animation-delay: 1s; }
+			/* steps() 讓移動一格一格的，保留像素感 */
+			@keyframes pp-jump {
+				0%,
+				100% {
+					transform: translateY(0);
+					animation-timing-function: steps(5);
+				}
+				40% {
+					transform: translateY(-30px);
+					animation-timing-function: steps(5);
+				}
+				60% {
+					transform: translateY(0);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.pp-hero-pets img {
+					animation: none;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -310,6 +351,15 @@
 				<div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
 					<a href="#dex" class="btn btn-pixel btn-pixel-pink">瀏覽圖鑑</a>
 					<a href="#adopt" class="btn btn-pixel btn-pixel-yellow">預約領養</a>
+				</div>
+				<!-- Hero 跳跳小動物（純裝飾） -->
+				<div class="pp-hero-pets" aria-hidden="true">
+					<img src="images/pets/cat.svg" alt="" />
+					<img src="images/pets/shiba.svg" alt="" />
+					<img src="images/pets/frog.svg" alt="" />
+					<img src="images/pets/penguin.svg" alt="" />
+					<img src="images/pets/bunny.svg" alt="" />
+					<img src="images/pets/chick.svg" alt="" />
 				</div>
 			</div>
 		</header>
