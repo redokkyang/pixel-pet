@@ -264,7 +264,8 @@ body {
 }
 /* translate 與 transform 互相獨立，所以不會干擾跳跳動畫／漂浮動畫 */
 .pp-block,
-.pp-float img {
+.pp-float img,
+.pp-farm-layer {
 	translate: 0 var(--py, 0px);
 	will-change: translate;
 }
@@ -631,13 +632,100 @@ section {
 	}
 }
 
+/* ===== 動物莊園：多層 Parallax 場景 =====
+   --u = 場景寬度的 1/160，所有位置與大小都用 u 計算，縮放時像素格比例不變
+   每層用 --x / --y / --w 擺位置，data-speed 決定視差速度（0 = 不動，越大越近） */
+.pp-farm {
+	background: #8bd8f6;
+}
+.pp-farm-scene {
+	--u: calc(100cqw / 160);
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	aspect-ratio: 160 / 78;
+	container-type: inline-size;
+	border-block: 6px solid var(--pp-ink);
+}
+.pp-farm-layer {
+	position: absolute;
+	left: calc(var(--u) * var(--x, 0));
+	top: calc(var(--u) * var(--y, 0));
+	width: calc(var(--u) * var(--w, 160));
+	height: auto;
+	image-rendering: pixelated;
+	will-change: translate;
+}
+.pp-farm-pet {
+	position: absolute;
+	z-index: 3;
+	left: calc(var(--u) * var(--x));
+	top: calc(var(--u) * 53);
+	width: calc(var(--u) * 12);
+	image-rendering: pixelated;
+	translate: 0 var(--py, 0px);
+	animation: farm-hop 0.9s steps(2) infinite;
+	animation-delay: var(--d, 0s);
+}
+.pp-farm-pet.is-walker {
+	animation: farm-hop 0.9s steps(2) infinite, farm-walk 9s steps(36) infinite alternate;
+	animation-delay: var(--d, 0s), var(--d, 0s);
+}
+@keyframes farm-hop {
+	50% { margin-top: calc(var(--u) * -1.5); }
+}
+@keyframes farm-walk {
+	to { margin-left: calc(var(--u) * 8); }
+}
+.pp-cloud { animation: farm-drift 40s linear infinite alternate; }
+@keyframes farm-drift {
+	to { transform: translateX(calc(var(--u) * 14)); }
+}
+.pp-sun { animation: farm-pulse 2.4s steps(2) infinite; }
+@keyframes farm-pulse {
+	50% { filter: brightness(1.12); }
+}
+.pp-blades { animation: farm-spin 3.2s steps(8) infinite; }
+@keyframes farm-spin {
+	to { transform: rotate(360deg); }
+}
+.pp-farm-badge {
+	position: absolute;
+	z-index: 5;
+	left: calc(var(--u) * 6);
+	top: calc(var(--u) * 6);
+	padding: 0.7rem 1rem;
+	font-size: clamp(0.6rem, 1.6cqw, 1.1rem);
+	line-height: 1.7;
+	box-shadow: 5px 5px 0 var(--pp-pink);
+}
+.pp-farm-badge small {
+	display: block;
+	color: var(--pp-purple);
+	font-size: 0.7em;
+}
+
 /* ===== 減少動態效果：關閉所有動畫 ===== */
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
 	.pp-hero-pets img,
-	.pp-float img {
+	.pp-float img,
+	.pp-farm-pet,
+	.pp-cloud,
+	.pp-sun,
+	.pp-blades {
 		animation: none;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.pp-farm-badge {
+		padding: 0.35rem 0.5rem;
+		box-shadow: 3px 3px 0 var(--pp-pink);
+	}
+	.pp-farm-badge small {
+		display: none;
 	}
 }

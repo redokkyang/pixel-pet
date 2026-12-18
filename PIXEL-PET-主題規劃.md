@@ -54,6 +54,7 @@
 | 8 | Form | `form-control`、`form-select`、驗證樣式 | 完成 |
 | 9 | Badge / Progress / Toast | 屬性標籤、能力值條、送出回饋 | 完成 |
 | 10 | Footer + 響應式檢查 | 手機／平板／桌機三種寬度 | 完成 |
+| 11 | 動物莊園（多層視差場景） | 14 層像素 SVG（天空、雪山、丘陵、穀倉、風車、草地、柵欄、前景花草）＋ 寵物散步，每層 `data-speed` 不同 | 完成 |
 
 ## 4.5 視差（Parallax）
 
@@ -89,6 +90,7 @@ css/style.css     全站樣式，依區塊分段，顏色集中在 :root
 js/main.js        資料（PETS / TYPES）、畫面產生、互動、視差
 images/pets/      寵物像素圖（檔名 = PETS 的 id）
 images/deco/      漂浮裝飾小圖
+images/farm/      動物莊園各層場景圖（天空、雪山、穀倉…）
 ```
 
 - 寵物資料只寫在 `js/main.js` 最上面的 `PETS`，卡片、輪播、下拉選單、Modal、Hero 小動物都由它產生

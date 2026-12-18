@@ -94,6 +94,35 @@
 		</header>
 		<div class="pp-checker"></div>
 
+		<!-- 步驟 11：動物莊園（Parallax 視差場景）：每一層 data-speed 不同，由 js/main.js 的 initParallax 移動 -->
+		<section class="pp-farm" id="farm" aria-label="動物莊園">
+			<div class="pp-farm-scene">
+				<img class="pp-farm-layer" src="images/farm/sky.svg" alt="" data-speed="0" style="--x: 0; --y: -16; --w: 160" />
+				<img class="pp-farm-layer pp-sun" src="images/farm/sun.svg" alt="" data-speed="0.05" style="--x: 128; --y: 5; --w: 22" />
+				<img class="pp-farm-layer pp-cloud" src="images/farm/clouds.svg" alt="" data-speed="0.1" style="--x: 0; --y: 2; --w: 160" />
+				<img class="pp-farm-layer" src="images/farm/mountains.svg" alt="" data-speed="0.2" style="--x: 0; --y: 8; --w: 160" />
+				<img class="pp-farm-layer" src="images/farm/hills.svg" alt="" data-speed="0.3" style="--x: 0; --y: 20; --w: 160" />
+				<img class="pp-farm-layer" src="images/farm/windmill.svg" alt="" data-speed="0.3" style="--x: 128; --y: 30; --w: 16" />
+				<img class="pp-farm-layer pp-blades" src="images/farm/blades.svg" alt="" data-speed="0.3" style="--x: 124; --y: 27; --w: 24" />
+				<img class="pp-farm-layer" src="images/farm/hills2.svg" alt="" data-speed="0.4" style="--x: 0; --y: 30; --w: 160" />
+				<img class="pp-farm-layer" src="images/farm/barn.svg" alt="" data-speed="0.45" style="--x: 10; --y: 30; --w: 36" />
+				<img class="pp-farm-layer" src="images/farm/tree.svg" alt="" data-speed="0.45" style="--x: 52; --y: 36; --w: 17" />
+				<img class="pp-farm-layer" src="images/farm/tree.svg" alt="" data-speed="0.45" style="--x: 100; --y: 34; --w: 17" />
+				<img class="pp-farm-layer" src="images/farm/ground.svg" alt="" data-speed="0.6" style="--x: 0; --y: 56; --w: 160" />
+				<img class="pp-farm-layer" src="images/farm/fence.svg" alt="" data-speed="0.6" style="--x: 0; --y: 52; --w: 160" />
+				<!-- 莊園裡的寵物由 js/main.js 的 renderFarm() 依 PETS 產生 -->
+				<div id="farmPets" aria-hidden="true"></div>
+				<img class="pp-farm-layer" src="images/farm/bush.svg" alt="" data-speed="0.9" style="--x: 4; --y: 66; --w: 18" />
+				<img class="pp-farm-layer" src="images/farm/bush.svg" alt="" data-speed="0.9" style="--x: 140; --y: 65; --w: 18" />
+				<img class="pp-farm-layer" src="images/farm/foreground.svg" alt="" data-speed="1.25" style="--x: 0; --y: 66; --w: 160" />
+				<div class="pp-farm-badge pixel-box">
+					<span class="pixel-font">ANIMAL FARM</span> 動物莊園
+					<small>每一層用不同速度移動</small>
+				</div>
+			</div>
+		</section>
+		<div class="pp-checker-bp"></div>
+
 		<!-- 步驟 5：精選輪播（Carousel） -->
 		<section class="pt-5" id="featured">
 			<div class="container pp-narrow">

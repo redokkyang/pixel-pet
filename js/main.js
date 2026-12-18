@@ -115,6 +115,17 @@ function renderAdoptOptions() {
 		PETS.map((p) => `<option value="${p.id}">${p.name}（${typeLabel(p.type)}）</option>`).join("");
 }
 
+// 動物莊園：把 PETS 排在草地上，其中幾隻會左右散步
+const FARM_X = [50, 63, 76, 89, 102, 115]; // 水平位置（單位 u = 場景寬 / 160）
+const FARM_WALKERS = ["bunny", "frog", "penguin"];
+function renderFarm() {
+	$("#farmPets").innerHTML = PETS.map(
+		(p, i) =>
+			`<img class="pp-farm-pet${FARM_WALKERS.includes(p.id) ? " is-walker" : ""}" data-speed="0.75"
+				src="images/pets/${p.id}.svg" alt="" style="--x: ${FARM_X[i % FARM_X.length]}; --d: ${(i * 0.3).toFixed(1)}s" />`
+	).join("");
+}
+
 /* ===== 4. 互動 ===== */
 // --- 分類篩選：點頁籤時，不符合的卡片加上 d-none（Bootstrap 的隱藏 class）---
 $("#typeTabs").addEventListener("click", (event) => {
@@ -189,6 +200,8 @@ function initParallax() {
 	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 	const heroBlocks = $$(".pp-block[data-speed]");
 	const floatEls = $$(".pp-float img[data-range]");
+	const farm = $("#farm");
+	const farmLayers = $$("#farm [data-speed]");
 	let ticking = false;
 
 	function updateParallax() {
@@ -199,6 +212,10 @@ function initParallax() {
 		const max = document.documentElement.scrollHeight - window.innerHeight;
 		const progress = max > 0 ? y / max : 0;
 		floatEls.forEach((el) => el.style.setProperty("--py", (progress - 0.5) * el.dataset.range + "px"));
+		// 動物莊園：算出場景離視窗中心多遠（c），遠的圖層動得慢、近的動得快
+		const box = farm.getBoundingClientRect();
+		const c = Math.max(-520, Math.min(520, box.top + box.height / 2 - window.innerHeight / 2));
+		farmLayers.forEach((el) => el.style.setProperty("--py", -(1 - el.dataset.speed) * c * 0.22 + "px"));
 		ticking = false;
 	}
 
@@ -221,4 +238,5 @@ renderTabs();
 renderCards();
 renderCarousel();
 renderAdoptOptions();
+renderFarm();
 initParallax();
