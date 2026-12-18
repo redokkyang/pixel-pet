@@ -475,6 +475,39 @@
 					animation: none;
 				}
 			}
+
+			/* ===== 步驟 6：Modal ===== */
+			.pp-modal {
+				border: 4px solid var(--pp-ink);
+				border-radius: 0;
+				box-shadow: 8px 8px 0 var(--c, var(--pp-pink));
+			}
+			.pp-modal .modal-header {
+				background: var(--c, var(--pp-pink));
+				border-bottom: 4px solid var(--pp-ink);
+				border-radius: 0;
+			}
+			.pp-modal .modal-title {
+				font-size: 1.4rem;
+			}
+			.pp-modal .btn-close {
+				opacity: 1;
+				background-color: #fff;
+				border: 3px solid var(--pp-ink);
+				border-radius: 0;
+			}
+			.pp-modal .modal-footer {
+				border-top: 4px solid var(--pp-ink);
+				gap: 0.5rem;
+			}
+			.pp-modal-img {
+				width: 100%;
+				max-width: 12rem;
+				padding: 1rem;
+				border: 4px solid var(--pp-ink);
+				image-rendering: pixelated;
+				background: repeating-conic-gradient(rgba(0, 0, 0, 0.08) 0 25%, #fff 0 50%) 0 0 / 24px 24px;
+			}
 		</style>
 	</head>
 	<body>
@@ -669,7 +702,7 @@
 								<p class="pixel-font pp-en mb-1">MEOWBIT</p>
 								<h5 class="card-title mb-1">豆豆貓</h5>
 								<p class="card-text mb-3"><span class="pp-tag">屬性：一般</span><br />愛打瞌睡的黃色小貓，最愛曬太陽和追光點。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="cat">查看詳情</button>
 							</div>
 						</div>
 					</div>
@@ -680,7 +713,7 @@
 								<p class="pixel-font pp-en mb-1">SHIBYTE</p>
 								<h5 class="card-title mb-1">柴柴</h5>
 								<p class="card-text mb-3"><span class="pp-tag">屬性：火</span><br />尾巴會冒出小火花，開心時整隻暖呼呼。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="shiba">查看詳情</button>
 							</div>
 						</div>
 					</div>
@@ -691,7 +724,7 @@
 								<p class="pixel-font pp-en mb-1">FROGGLE</p>
 								<h5 class="card-title mb-1">呱呱蛙</h5>
 								<p class="card-text mb-3"><span class="pp-tag">屬性：草</span><br />雨天最有精神，背上偶爾會長出小葉子。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="frog">查看詳情</button>
 							</div>
 						</div>
 					</div>
@@ -702,7 +735,7 @@
 								<p class="pixel-font pp-en mb-1">PENGUBIT</p>
 								<h5 class="card-title mb-1">企企</h5>
 								<p class="card-text mb-3"><span class="pp-tag">屬性：水</span><br />走路搖搖晃晃，卻是游泳高手。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="penguin">查看詳情</button>
 							</div>
 						</div>
 					</div>
@@ -713,7 +746,7 @@
 								<p class="pixel-font pp-en mb-1">BUNNYBIT</p>
 								<h5 class="card-title mb-1">棉花兔</h5>
 								<p class="card-text mb-3"><span class="pp-tag">屬性：一般</span><br />耳朵軟綿綿，害羞時會把臉埋進耳朵裡。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="bunny">查看詳情</button>
 							</div>
 						</div>
 					</div>
@@ -724,7 +757,7 @@
 								<p class="pixel-font pp-en mb-1">VOLTCHICK</p>
 								<h5 class="card-title mb-1">電電雞</h5>
 								<p class="card-text mb-3"><span class="pp-tag">屬性：電</span><br />羽毛摩擦會產生靜電，摸牠要小心被電到。</p>
-								<a href="#" class="btn btn-pixel btn-pixel-blue">查看詳情</a>
+								<button type="button" class="btn btn-pixel btn-pixel-blue" data-bs-toggle="modal" data-bs-target="#petModal" data-pet="chick">查看詳情</button>
 							</div>
 						</div>
 					</div>
@@ -732,6 +765,35 @@
 			</div>
 		</section>
 		<div class="pp-checker-bp"></div>
+
+		<!-- 步驟 6：寵物詳情 Modal（整頁共用一個，內容由 JS 填入） -->
+		<div class="modal fade" id="petModal" tabindex="-1" aria-labelledby="petModalTitle" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content pp-modal">
+					<div class="modal-header">
+						<h5 class="modal-title" id="petModalTitle"></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+					</div>
+					<div class="modal-body">
+						<div class="row align-items-center g-4">
+							<div class="col-md-5 text-center">
+								<img id="petModalImg" src="" alt="" class="pp-modal-img" />
+							</div>
+							<div class="col-md-7">
+								<p class="pixel-font pp-en mb-2" id="petModalEn"></p>
+								<p><span class="pp-tag" id="petModalType"></span></p>
+								<p id="petModalDesc"></p>
+								<ul class="pp-slide-stats list-unstyled mb-0" id="petModalStats"></ul>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-pixel btn-pixel-yellow" data-bs-dismiss="modal">關閉</button>
+						<a href="#adopt" class="btn btn-pixel btn-pixel-pink" data-bs-dismiss="modal">預約領養</a>
+					</div>
+				</div>
+			</div>
+		</div>
 
 		<!-- Bootstrap 5.1.1 JS -->
 		<script
@@ -759,6 +821,41 @@
 						col.classList.toggle("d-none", hide);
 					});
 				});
+			});
+		</script>
+
+		<!-- 步驟 6：Modal 資料與填入邏輯 -->
+		<script>
+			// 寵物資料：key 對應按鈕的 data-pet
+			const pets = {
+				cat: { name: "豆豆貓", en: "MEOWBIT", type: "一般", color: "#ff3c80", stats: [60, 55, 50, 95], desc: "一天要睡十八個小時，醒來第一件事是找太陽。最愛追逐光點，被叫名字時只會甩一下尾巴。" },
+				shiba: { name: "柴柴", en: "SHIBYTE", type: "火", color: "#ff8a1f", stats: [70, 85, 55, 90], desc: "尾巴會冒出小火花，開心時整隻暖呼呼。散步時一定要走自己選的路線，誰拉都不聽。" },
+				frog: { name: "呱呱蛙", en: "FROGGLE", type: "草", color: "#3ddc84", stats: [65, 60, 70, 75], desc: "雨天最有精神，背上偶爾會長出小葉子。跳得又高又遠，是圖鑑裡的跳遠冠軍。" },
+				penguin: { name: "企企", en: "PENGUBIT", type: "水", color: "#00a6e8", stats: [80, 55, 85, 85], desc: "走路搖搖晃晃，卻是游泳高手。很怕熱，夏天會整天泡在水裡不肯出來。" },
+				bunny: { name: "棉花兔", en: "BUNNYBIT", type: "一般", color: "#ff3c80", stats: [55, 45, 50, 100], desc: "耳朵軟綿綿，害羞時會把臉埋進耳朵裡。可愛度是全圖鑑滿分，被摸摸會原地彈跳。" },
+				chick: { name: "電電雞", en: "VOLTCHICK", type: "電", color: "#fff200", stats: [50, 70, 45, 95], desc: "羽毛摩擦會產生靜電，摸牠要小心被電到。冬天是最受歡迎的天然暖暖包。" },
+			};
+			const statLabels = ["HP", "攻擊", "防禦", "可愛度"];
+			const petModal = document.getElementById("petModal");
+
+			// show.bs.modal：Modal 即將顯示時觸發，event.relatedTarget 就是被點的那顆按鈕
+			petModal.addEventListener("show.bs.modal", (event) => {
+				const key = event.relatedTarget.dataset.pet;
+				const pet = pets[key];
+
+				petModal.querySelector(".modal-content").style.setProperty("--c", pet.color);
+				document.getElementById("petModalTitle").textContent = pet.name;
+				document.getElementById("petModalEn").textContent = pet.en;
+				document.getElementById("petModalType").textContent = pet.type + "屬性";
+				document.getElementById("petModalDesc").textContent = pet.desc;
+
+				const img = document.getElementById("petModalImg");
+				img.src = "images/pets/" + key + ".svg";
+				img.alt = pet.name + "的像素圖";
+
+				document.getElementById("petModalStats").innerHTML = pet.stats
+					.map((v, i) => `<li><span>${statLabels[i]}</span><div class="pp-bar"><i style="width: ${v}%"></i></div></li>`)
+					.join("");
 			});
 		</script>
 	</body>

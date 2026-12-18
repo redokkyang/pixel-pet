@@ -49,7 +49,7 @@
 | 3 | Grid + Card | `row` / `col-*` 響應式 | 完成 |
 | 4 | Nav tabs | 分類切換（屬性：火、水、草…） | 完成 |
 | 5 | Carousel | 輪播、指示點、控制鍵 | 完成 |
-| 6 | Modal | 寵物詳情彈窗 | 待做 |
+| 6 | Modal | 寵物詳情彈窗 | 完成 |
 | 7 | Accordion | FAQ、養成須知 | 待做 |
 | 8 | Form | `form-control`、`form-select`、驗證樣式 | 待做 |
 | 9 | Badge / Progress / Toast | 屬性標籤、能力值條、送出回饋 | 待做 |
